@@ -34,7 +34,7 @@ type ArabicImage = { src: string; width: number; height: number };
 
 function ArabicImages({ images, label }: { images: ArabicImage[]; label: string }) {
   return (
-    <details className="faq-item group border-y border-ink">
+    <details className="faq-item group border-y border-fg">
       <summary className="type-heading-xxs cursor-pointer list-none py-4 [&::-webkit-details-marker]:hidden">
         {label}
         <span aria-hidden="true" className="ml-3 inline-block transition-transform duration-300 group-open:rotate-45">
@@ -66,7 +66,7 @@ function Parts({ parts }: { parts: Part[] }) {
             {part.text}
           </p>
         ) : part.kind === "quote" ? (
-          <p key={index} className="border-l-4 border-ink pl-4 italic">
+          <p key={index} className="border-l-4 border-fg pl-4 italic">
             {part.text}
           </p>
         ) : (
@@ -91,7 +91,7 @@ function Reader({ index, onSelect, onClose }: { index: number; onSelect: (index:
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-fg pb-4">
         <button type="button" onClick={onClose} className="arrow-link">
           ‹ Library
         </button>
@@ -129,7 +129,7 @@ function Reader({ index, onSelect, onClose }: { index: number; onSelect: (index:
       >
         {khutbah.title}
       </h2>
-      <p className="type-body-md mt-2 text-grey">{pack.theme}</p>
+      <p className="type-body-md mt-2 text-muted">{pack.theme}</p>
 
       <div className="mt-10 flex flex-col gap-10 lg:max-w-3xl" style={{ fontSize: `${SIZES[size]}rem`, lineHeight: 1.7 }}>
         <ArabicImages images={OPENING} label="Opening • Standardised Arabic opening" />
@@ -140,7 +140,7 @@ function Reader({ index, onSelect, onClose }: { index: number; onSelect: (index:
           <Parts parts={khutbah.first} />
         </section>
         <ArabicImages images={[{ src: "/khutbah/close-1.png", width: 948, height: 197 }]} label="Closing of the first part (Arabic)" />
-        <div className="bg-gold p-6 text-ink">
+        <div className="bg-ink p-6 text-white">
           <p className="type-heading-xs">⏸ Pause: the Khateeb sits briefly</p>
           <p className="mt-2">A short sitting separates the two khutbahs. The Khateeb then stands for the second part.</p>
         </div>
@@ -170,7 +170,7 @@ function Reader({ index, onSelect, onClose }: { index: number; onSelect: (index:
             ))}
           </ul>
         </section>
-        <p className="type-body-sm border-t border-ink pt-4 text-grey">
+        <p className="type-body-sm border-t border-fg pt-4 text-muted">
           Handle khutbah text with care, it contains the Names of Allah and Qur’anic Ayat.
         </p>
       </div>
@@ -232,7 +232,7 @@ export function KhutbahLibrary() {
   return (
     <div>
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-[var(--grid-gap)]">
-        <div className="relative border-b border-ink shadow-[0_1px_0_0_transparent] transition-shadow focus-within:shadow-[0_2px_0_0_#000] hover:shadow-[0_1px_0_0_#000] lg:col-span-5 lg:self-start">
+        <div className="relative border-b border-fg shadow-[0_1px_0_0_transparent] transition-shadow focus-within:shadow-[0_2px_0_0_var(--color-fg)] hover:shadow-[0_1px_0_0_var(--color-fg)] lg:col-span-5 lg:self-start">
           <label htmlFor="khutbah-search" className="type-label block pt-2">
             Search khutbahs
           </label>
@@ -242,7 +242,7 @@ export function KhutbahLibrary() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="e.g. patience, Qur'an, charity"
-            className="type-heading-xxs w-full bg-transparent py-3 placeholder:text-grey"
+            className="type-heading-xxs w-full bg-transparent py-3 placeholder:text-muted"
           />
         </div>
         <fieldset className="lg:col-span-7">
@@ -254,7 +254,7 @@ export function KhutbahLibrary() {
                 type="button"
                 aria-pressed={packId === chip.id}
                 onClick={() => setPackId(chip.id)}
-                className={`type-cta border border-ink px-4 py-3 text-left transition-colors ${packId === chip.id ? "bg-ink text-white" : "hover:bg-ink hover:text-white"}`}
+                className={`type-cta border border-fg px-4 py-3 text-left transition-colors ${packId === chip.id ? "bg-action text-on-action" : "hover:bg-action hover:text-on-action"}`}
               >
                 {chip.label}
               </button>
@@ -270,7 +270,7 @@ export function KhutbahLibrary() {
       ) : (
         <ul className="mt-10 grid gap-x-[var(--grid-gap)] md:grid-cols-2 lg:grid-cols-3">
           {results.map(({ pack, khutbah, index }) => (
-            <li key={`${pack.id}-${khutbah.n}`} className="border-t border-ink">
+            <li key={`${pack.id}-${khutbah.n}`} className="border-t border-fg">
               <button
                 id={`khutbah-card-${index}`}
                 type="button"
@@ -280,11 +280,11 @@ export function KhutbahLibrary() {
                 }}
                 className="group flex w-full flex-col gap-2 py-5 text-left"
               >
-                <span className="type-label text-grey">
+                <span className="type-label text-muted">
                   Pack {pack.id} • Khutbah {khutbah.n}
                 </span>
                 <span className="type-heading-xs group-hover:underline underline-offset-4">{khutbah.title}</span>
-                <span className="type-body-sm text-grey">Two parts • standardised Arabic + English</span>
+                <span className="type-body-sm text-muted">Two parts • standardised Arabic + English</span>
               </button>
             </li>
           ))}

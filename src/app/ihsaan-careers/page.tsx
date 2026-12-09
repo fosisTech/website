@@ -48,19 +48,18 @@ const REGIONS = [
 export default function IhsaanCareers() {
   return (
     <main id="main-content" tabIndex={-1} className="outline-none">
-      <PageIntro title="Ihsaan Careers" image={{ src: "/images/home/ihsaan-careers.jpg", position: "object-top" }} />
+      <PageIntro title="Ihsaan Careers" image={{ src: "/images/home/ihsaan-careers.jpg", position: "object-bottom" }}>
+        Ihsaan is FOSIS’s national careers conference series, a programme built around a single conviction: that every
+        Muslim student in the UK and Ireland deserves the support and resources to enter their dream career and, in
+        doing so, build a more ethical, God-conscious society for all.
+      </PageIntro>
 
-      <section className="section section-flush bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-[var(--grid-gap)]">
             <div className="lg:col-span-6">
               <SectionHead>What is Ihsaan?</SectionHead>
               <p className="type-body-md">
-                Ihsaan is FOSIS’s national careers conference series, a programme built around a single conviction: that
-                every Muslim student in the UK and Ireland deserves the support and resources to enter their dream
-                career and, in doing so, build a more ethical, God-conscious society for all.
-              </p>
-              <p className="type-body-md mt-6">
                 The name <em>Ihsaan</em>, meaning excellence and virtue in Arabic, reflects the spirit of the programme:
                 not just securing a job, but pursuing a career with purpose, integrity, and lasting impact. Supported by
                 My Fridays, Ihsaan brings together students, professionals, and employers across the UK in a series of
@@ -71,14 +70,14 @@ export default function IhsaanCareers() {
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <SectionHead>What To Expect</SectionHead>
           <h2 className="type-heading-lg mb-12 max-w-[16ch] lg:mb-20">A Conference Built for Muslim Students</h2>
           <ol className="grid gap-x-[var(--grid-gap)] lg:grid-cols-3">
             {EXPECT.map((item, index) => (
-              <li key={item.title} className="border-t border-ink py-6 lg:py-8">
-                <p aria-hidden="true" className="type-heading-xs text-grey">
+              <li key={item.title} className="border-t border-fg py-6 lg:py-8">
+                <p aria-hidden="true" className="type-heading-xs text-muted">
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <h3 className="type-heading-sm mt-4">{item.title}</h3>
@@ -111,7 +110,7 @@ export default function IhsaanCareers() {
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section bg-page">
         <div className="page-wrap">
           <SectionHead>Regional Conferences</SectionHead>
           <h2 className="type-heading-lg max-w-[14ch]">Coming to a City Near You</h2>
@@ -123,7 +122,7 @@ export default function IhsaanCareers() {
           </p>
           <ul className="mt-12 grid gap-[var(--grid-gap)] lg:grid-cols-3">
             {REGIONS.map((region) => (
-              <li key={region.name} className="bg-mist p-6 lg:p-10">
+              <li key={region.name} className="bg-surface p-6 lg:p-10">
                 <h3 className="type-heading-sm">{region.name}</h3>
                 <p className="type-body-md mt-4">Hosted in partnership with {region.host}</p>
               </li>

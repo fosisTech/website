@@ -123,7 +123,7 @@ export function ArticleBody({ source }: { source: string }) {
         }
         if (isPullQuote(block)) {
           return (
-            <blockquote key={key} className="type-heading-xs my-6 border-y border-ink py-8 lg:my-10">
+            <blockquote key={key} className="type-heading-xs my-6 border-y border-fg py-8 lg:my-10">
               {inline(block.replace(/^\*\*\*(.+)\*\*\*$/, "$1"), key)}
             </blockquote>
           );

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowIcon } from "@/components/ui";
+import { ArrowIcon, PageIntro } from "@/components/ui";
 import { ARTICLES, formatArticleDate } from "@/lib/articles";
 
 export const metadata: Metadata = {
@@ -12,16 +12,11 @@ export const metadata: Metadata = {
 export default function Articles() {
   return (
     <main id="main-content" tabIndex={-1} className="outline-none">
-      <section className="bg-white">
-        <div className="page-wrap pt-[calc(var(--nav-height)+3.75rem)] pb-12 lg:pb-16">
-          <h1 className="type-heading-xl">All Articles</h1>
-          <p className="type-body-lg mt-8 max-w-[34ch] lg:mt-12">
-            The latest from FOSIS, perspectives on Muslim student life, advocacy, careers, and community.
-          </p>
-        </div>
-      </section>
+      <PageIntro title="All Articles" image={{ src: "/images/home/lecture-hall.jpg" }}>
+        The latest from FOSIS, perspectives on Muslim student life, advocacy, careers, and community.
+      </PageIntro>
 
-      <section className="bg-white pb-[6.25rem] md:pb-[7.5rem] lg:pb-[10rem]">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <div className="grid gap-x-[var(--grid-gap)] gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-y-16">
             {ARTICLES.map((article) => {
@@ -43,7 +38,7 @@ export default function Articles() {
                       </div>
                     )}
                   </div>
-                  <p className="type-label mt-5 flex gap-3 text-grey">
+                  <p className="type-label mt-5 flex gap-3 text-muted">
                     <time dateTime={article.date}>{formatArticleDate(article.date)}</time>
                     <span>{article.readTime}</span>
                   </p>
@@ -64,8 +59,8 @@ export default function Articles() {
         </div>
       </section>
 
-      <section className="bg-mist">
-        <div className="page-wrap py-[3.75rem] md:py-20 lg:py-[7.5rem]">
+      <section className="section bg-surface">
+        <div className="page-wrap">
           <p className="type-label">Stay Informed</p>
           <h2 className="type-heading-lg mt-4 max-w-[18ch]">Follow FOSIS for the latest updates.</h2>
           <div className="mt-8 flex flex-wrap gap-4 lg:mt-12">
@@ -76,11 +71,9 @@ export default function Articles() {
               className="btn btn-navy"
             >
               Instagram
-              <ArrowIcon />
             </a>
             <Link href="/contact-us/" prefetch={false} className="btn btn-outline-ink">
               Contact Us
-              <ArrowIcon />
             </Link>
           </div>
         </div>

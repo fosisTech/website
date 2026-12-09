@@ -34,12 +34,12 @@ function isHeading(paragraph: string): boolean {
 
 function RoleCard({ job }: { job: Job }) {
   return (
-    <li className="border-t border-ink">
+    <li className="border-t border-fg">
       <details name="role" className="faq-item group">
         <summary className="flex cursor-pointer list-none flex-col gap-4 py-6 lg:flex-row lg:items-center lg:justify-between lg:py-8 [&::-webkit-details-marker]:hidden">
           <div>
             <h3 className="type-heading-xs">{job.title}</h3>
-            <p className="type-label mt-3 flex flex-wrap gap-x-4 gap-y-1 text-grey">
+            <p className="type-label mt-3 flex flex-wrap gap-x-4 gap-y-1 text-muted">
               <span>{job.team}</span>
               <span>{job.type}</span>
               <span>{job.commitment}</span>
@@ -88,22 +88,26 @@ function RoleCard({ job }: { job: Job }) {
 export default function JoinTeamFosis() {
   return (
     <main id="main-content" tabIndex={-1} className="outline-none">
-      <PageIntro title="Join Team FOSIS" image={{ src: "/images/home/brothers.jpg", position: "object-top" }}>
-        <span className="block">
+      <PageIntro
+        title="Join Team FOSIS"
+        image={{ src: "/images/home/brothers.jpg", position: "object-top" }}
+        actions={
           <ButtonLink href={APPLY_URL} variant="navy" external>
             Apply to Team FOSIS now
           </ButtonLink>
-        </span>
+        }
+      >
+        FOSIS is powered by Muslim students, for Muslim students.
       </PageIntro>
 
-      <section className="section section-flush bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <SectionHead>Get Involved</SectionHead>
           <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-[var(--grid-gap)]">
             <h2 className="type-heading-lg lg:col-span-6">Be Part of Something Bigger</h2>
             <div className="lg:col-span-5 lg:col-start-8">
               <p className="type-body-md">
-                FOSIS is powered by Muslim students, for Muslim students. Every year, passionate individuals from across
+                Every year, passionate individuals from across
                 the UK and Ireland give their time, skills, and energy to serve the national student community, and we
                 are always looking for the next generation of leaders to join us.
               </p>
@@ -117,16 +121,16 @@ export default function JoinTeamFosis() {
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <SectionHead>Open Roles</SectionHead>
           <div className="flex flex-col gap-16 lg:gap-24">
             {JOB_GROUPS.map((group) => (
               <div key={group.name}>
                 <h2 className="type-heading-md mb-6">
-                  {group.name} <span className="type-label align-middle text-grey">({group.roles.length} roles)</span>
+                  {group.name} <span className="type-label align-middle text-muted">({group.roles.length} roles)</span>
                 </h2>
-                <ul className="border-b border-ink">
+                <ul className="border-b border-fg">
                   {group.roles.map((job) => (
                     <RoleCard key={job.title} job={job} />
                   ))}
@@ -152,7 +156,7 @@ export default function JoinTeamFosis() {
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section bg-page">
         <div className="page-wrap">
           <SectionHead>Contact</SectionHead>
           <h2 className="type-heading-lg max-w-[14ch]">Ready to Join?</h2>

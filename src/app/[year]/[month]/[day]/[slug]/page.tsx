@@ -46,8 +46,8 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
   return (
     <main id="main-content" tabIndex={-1} className="outline-none">
       <article>
-        <header className="bg-mist">
-          <div className="page-wrap pt-[calc(var(--nav-height)+3.75rem)] pb-12 lg:pb-16">
+        <header className="bg-surface">
+          <div className="page-wrap pt-[calc(var(--nav-height)+3.75rem)] pb-[var(--section-pad)]">
             <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-[var(--grid-gap)]">
               <div className="flex flex-col lg:col-span-6">
                 <div aria-hidden="true" className="rule" />
@@ -86,7 +86,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
           </div>
         </header>
 
-        <div className="bg-white">
+        <div className="bg-page">
           <div className="page-wrap">
             <div className="mx-auto max-w-[39rem] py-12 lg:py-20">
               <ArticleBody source={source} />
@@ -95,12 +95,12 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
         </div>
       </article>
 
-      <nav aria-label="More articles" className="bg-white pb-[6.25rem] md:pb-[7.5rem] lg:pb-[10rem]">
+      <nav aria-label="More articles" className="bg-page">
         <div className="page-wrap">
           <div className="grid gap-8 md:grid-cols-2 md:gap-x-[var(--grid-gap)]">
             {older ? (
-              <div className="border-t border-ink pt-4">
-                <p className="type-label text-grey">Older article</p>
+              <div className="border-t border-fg pt-4">
+                <p className="type-label text-muted">Older article</p>
                 <Link href={older.href} prefetch={false} className="type-heading-xxs mt-3 block underline-offset-4 hover:underline">
                   {older.title}
                 </Link>
@@ -109,8 +109,8 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
               <div aria-hidden="true" className="hidden md:block" />
             )}
             {newer && (
-              <div className="border-t border-ink pt-4">
-                <p className="type-label text-grey">Newer article</p>
+              <div className="border-t border-fg pt-4">
+                <p className="type-label text-muted">Newer article</p>
                 <Link href={newer.href} prefetch={false} className="type-heading-xxs mt-3 block underline-offset-4 hover:underline">
                   {newer.title}
                 </Link>

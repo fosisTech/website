@@ -31,13 +31,13 @@ const BENEFITS = [
 export default function IsocAffiliations() {
   return (
     <main id="main-content" tabIndex={-1} className="outline-none">
-      <PageIntro title="ISoc Affiliations">
+      <PageIntro title="ISoc Affiliations" image={{ src: "/images/home/crowd.jpg" }}>
         Browse 150+ affiliated Islamic Societies across the UK &amp; Ireland, or join the FOSIS family today.
       </PageIntro>
 
-      <section className="section section-flush bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
-          <div className="grid gap-8 bg-gold p-6 text-ink lg:grid-cols-12 lg:gap-x-[var(--grid-gap)] lg:p-10">
+          <div className="grid gap-8 bg-ink p-6 text-white lg:grid-cols-12 lg:gap-x-[var(--grid-gap)] lg:p-10">
             <div className="lg:col-span-7">
               <p className="type-label">Open Now</p>
               <h2 className="type-heading-md mt-4">Ready to Affiliate Your ISoc?</h2>
@@ -56,7 +56,7 @@ export default function IsocAffiliations() {
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <SectionHead>Our Network</SectionHead>
           <h2 className="type-heading-lg mb-4">Explore by Region</h2>
@@ -65,7 +65,7 @@ export default function IsocAffiliations() {
           </p>
           <ul className="grid gap-x-[var(--grid-gap)] md:grid-cols-2 lg:grid-cols-3">
             {REGIONS.map((region) => (
-              <li key={region.key} className="flex flex-col gap-3 border-t border-ink py-6 lg:py-8">
+              <li key={region.key} className="flex flex-col gap-3 border-t border-fg py-6 lg:py-8">
                 <h3 className="type-heading-sm">{region.label}</h3>
                 <p className="type-label">{isocsInGroup(region.group).length} ISocs</p>
                 <div className="pt-2">
@@ -79,7 +79,7 @@ export default function IsocAffiliations() {
         </div>
       </section>
 
-      <section className="section bg-mist">
+      <section className="section bg-surface">
         <div className="page-wrap">
           <SectionHead>Directory</SectionHead>
           <h2 className="type-heading-lg max-w-[14ch]">Find Your ISoc</h2>
@@ -94,7 +94,7 @@ export default function IsocAffiliations() {
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section bg-page">
         <div className="page-wrap">
           <SectionHead>Join the Network</SectionHead>
           <h2 className="type-heading-lg max-w-[16ch]">Affiliate Your ISoc with FOSIS</h2>
@@ -107,13 +107,13 @@ export default function IsocAffiliations() {
         </div>
       </section>
 
-      <section className="section section-flush bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <SectionHead>What You Get</SectionHead>
           <h2 className="type-heading-lg mb-12 lg:mb-20">Benefits of Affiliation</h2>
           <ul className="grid gap-x-[var(--grid-gap)] lg:grid-cols-3">
             {BENEFITS.map((benefit) => (
-              <li key={benefit.title} className="border-t border-ink py-6 lg:py-8">
+              <li key={benefit.title} className="border-t border-fg py-6 lg:py-8">
                 <h3 className="type-heading-sm">{benefit.title}</h3>
                 <p className="type-body-md mt-4">{benefit.body}</p>
               </li>

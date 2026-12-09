@@ -28,9 +28,12 @@ const OFFERS = [
 export default function SabbaticalOfficerNetwork() {
   return (
     <main id="main-content" tabIndex={-1} className="outline-none">
-      <PageIntro title="Sabbatical Officer Network" />
+      <PageIntro title="Sabbatical Officer Network" image={{ src: "/images/home/conference.jpg" }}>
+        The FOSIS Sabbatical Officer Network exists to connect, support, and empower Muslim students serving as elected
+        officers in student unions across the UK and Ireland.
+      </PageIntro>
 
-      <section className="section section-flush bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <SectionHead>Muslim Students Are Shaping Student Unions</SectionHead>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-[var(--grid-gap)]">
@@ -44,8 +47,7 @@ export default function SabbaticalOfficerNetwork() {
             </div>
             <div className="lg:col-span-6 lg:col-start-7">
               <p className="type-body-md">
-                The FOSIS Sabbatical Officer Network exists to connect, support, and empower Muslim students serving as
-                elected officers in student unions across the UK and Ireland. For many Muslim sabbatical officers,
+                For many Muslim sabbatical officers,
                 navigating the intersection of their faith, their community, and institutional student union culture can
                 be isolating. This network changes that.
               </p>
@@ -74,7 +76,7 @@ export default function SabbaticalOfficerNetwork() {
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section bg-page">
         <div className="page-wrap">
           <SectionHead>Join the Network</SectionHead>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-[var(--grid-gap)]">
@@ -89,7 +91,7 @@ export default function SabbaticalOfficerNetwork() {
                 with your name, institution, and role, and we’ll connect you with the network.
               </p>
             </div>
-            <div className="bg-paper p-6 lg:col-span-7 lg:p-10">
+            <div className="bg-surface p-6 lg:col-span-7 lg:p-10">
               <MailtoForm
                 to="student.affairs@fosis.org.uk"
                 subject="Sabbatical Officer Network"

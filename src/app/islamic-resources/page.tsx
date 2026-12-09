@@ -22,18 +22,18 @@ const RESOURCES = [
     body: "Thirty-six ready-to-deliver Friday khutbahs with standardised Arabic openings and full English, built for schools, colleges and campuses.",
     href: "/khutbah-library/",
     cta: "Open Library",
-    tone: "bg-gold text-ink",
+    tone: "bg-ink text-white",
   },
 ];
 
 export default function IslamicResources() {
   return (
     <main id="main-content" tabIndex={-1} className="outline-none">
-      <PageIntro title="Islamic Resources">
+      <PageIntro title="Islamic Resources" image={{ src: "/images/home/lecture-hall.jpg" }}>
         Guides, companion reads, and spiritual resources curated by FOSIS for Muslim students across the UK.
       </PageIntro>
 
-      <section className="section section-flush bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <SectionHead>Resource Library</SectionHead>
           <h2 className="type-heading-lg max-w-[14ch]">Curated for Muslim Students</h2>
@@ -55,7 +55,7 @@ export default function IslamicResources() {
         </div>
       </section>
 
-      <section className="section bg-mist">
+      <section className="section bg-surface">
         <div className="page-wrap">
           <SectionHead>Got a Suggestion?</SectionHead>
           <h2 className="type-heading-lg max-w-[14ch]">Help Us Grow This Library.</h2>

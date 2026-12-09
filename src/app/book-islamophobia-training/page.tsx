@@ -32,21 +32,22 @@ const TOPICS = [
 export default function BookIslamophobiaTraining() {
   return (
     <main id="main-content" tabIndex={-1} className="outline-none">
-      <PageIntro title="Book Islamophobia Training" size="lg" />
+      <PageIntro title="Book Islamophobia Training" image={{ src: "/images/home/seminar.jpg" }}>
+        Islamophobia is a lived reality for many Muslim students across UK campuses.
+      </PageIntro>
 
-      <section className="section section-flush bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-[var(--grid-gap)]">
             <div className="lg:col-span-7">
               <h2 className="type-heading-lg">Making Campuses Safer for Muslim Students</h2>
               <p className="type-body-md mt-8 max-w-[50ch]">
-                Islamophobia is a lived reality for many Muslim students across UK campuses. FOSIS delivers a
-                comprehensive, interactive Islamophobia Awareness Training programme specifically designed for Student
+                FOSIS delivers a comprehensive, interactive Islamophobia Awareness Training programme specifically designed for Student
                 Union leaders, sabbatical officers, and university staff, equipping them with the knowledge, language,
                 and tools to better support Muslim students and drive institutional change.
               </p>
             </div>
-            <blockquote className="border-t-[8px] border-ink pt-6 lg:col-span-4 lg:col-start-9 lg:border-t-[12px]">
+            <blockquote className="border-t-[8px] border-fg pt-6 lg:col-span-4 lg:col-start-9 lg:border-t-[12px]">
               <p className="type-heading-xs">
                 “When Student Unions are formally trained in understanding Islamophobia and the experiences of Muslim
                 students, it makes them feel safer, heard, and represented.”
@@ -57,14 +58,14 @@ export default function BookIslamophobiaTraining() {
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <SectionHead>The Training</SectionHead>
           <h2 className="type-heading-lg mb-12 lg:mb-20">What the Session Covers</h2>
           <ol className="grid gap-x-[var(--grid-gap)] md:grid-cols-2 lg:grid-cols-4">
             {TOPICS.map((topic, index) => (
-              <li key={topic.title} className="border-t border-ink py-6 lg:py-8">
-                <p aria-hidden="true" className="type-heading-xs text-grey">
+              <li key={topic.title} className="border-t border-fg py-6 lg:py-8">
+                <p aria-hidden="true" className="type-heading-xs text-muted">
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <h3 className="type-heading-sm mt-4">{topic.title}</h3>
@@ -87,7 +88,7 @@ export default function BookIslamophobiaTraining() {
         </div>
       </section>
 
-      <section id="book" className="section bg-white">
+      <section id="book" className="section bg-page">
         <div className="page-wrap">
           <SectionHead>Book a Session</SectionHead>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-[var(--grid-gap)]">
@@ -98,7 +99,7 @@ export default function BookIslamophobiaTraining() {
                 name, estimated number of attendees, and preferred dates.
               </p>
             </div>
-            <div className="bg-paper p-6 lg:col-span-7 lg:p-10">
+            <div className="bg-surface p-6 lg:col-span-7 lg:p-10">
               <MailtoForm
                 to="student.affairs@fosis.org.uk"
                 subject="Islamophobia Awareness Training enquiry"

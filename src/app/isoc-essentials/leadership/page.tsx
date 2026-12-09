@@ -76,9 +76,11 @@ const HANDOVER = [
 export default function IsocLeadership() {
   return (
     <main id="main-content" tabIndex={-1} className="outline-none">
-      <PageIntro title="Leadership & Planning" size="lg" />
+      <PageIntro title="Leadership & Planning" image={{ src: "/images/home/seminar.jpg" }}>
+        Knowing your role directly affects how well the society functions day to day.
+      </PageIntro>
 
-      <section className="section section-flush bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-[var(--grid-gap)]">
             <p lang="ar" dir="rtl" className="font-arabic text-3xl leading-[1.8] lg:col-span-7 lg:text-5xl">
@@ -95,18 +97,18 @@ export default function IsocLeadership() {
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <SectionHead>Building Your Committee</SectionHead>
           <p className="type-body-md mb-12 max-w-[50ch] lg:mb-20">
-            Knowing your role directly affects how well the society functions day to day. When roles are clear, tasks
+            When roles are clear, tasks
             don’t get missed and decisions are made faster. It helps committee members know what they are responsible
             for, who to go to for support or approval, and when to step in or step back.
           </p>
           <h2 className="type-heading-md mb-6">The Big Three</h2>
           <ul className="grid gap-x-[var(--grid-gap)] lg:grid-cols-3">
             {BIG_THREE.map((role) => (
-              <li key={role.title} className="border-t border-ink py-6">
+              <li key={role.title} className="border-t border-fg py-6">
                 <h3 className="type-heading-sm">{role.title}</h3>
                 <p className="type-body-md mt-4">{role.body}</p>
               </li>
@@ -115,7 +117,7 @@ export default function IsocLeadership() {
           <h2 className="type-heading-md mt-12 mb-6">Supporting Roles</h2>
           <ul className="grid gap-x-[var(--grid-gap)] lg:grid-cols-3">
             {SUPPORTING.map((role) => (
-              <li key={role.title} className="border-t border-ink py-6">
+              <li key={role.title} className="border-t border-fg py-6">
                 <h3 className="type-heading-sm">{role.title}</h3>
                 <p className="type-body-md mt-4">{role.body}</p>
               </li>
@@ -151,14 +153,14 @@ export default function IsocLeadership() {
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section bg-page">
         <div className="page-wrap">
           <SectionHead>Records</SectionHead>
           <h2 className="type-heading-md max-w-[16ch]">Key Handover Documentation</h2>
           <p className="type-label mt-6">The Final Transition</p>
           <ul className="mt-12 grid gap-x-[var(--grid-gap)] md:grid-cols-2 lg:mt-20 lg:grid-cols-4">
             {HANDOVER.map((item) => (
-              <li key={item.title} className="border-t border-ink py-6">
+              <li key={item.title} className="border-t border-fg py-6">
                 <h3 className="type-heading-xs">{item.title}</h3>
                 <p className="type-body-sm mt-3">{item.body}</p>
               </li>

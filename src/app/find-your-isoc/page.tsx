@@ -25,15 +25,22 @@ const REGION_COMMITTEES = [
 export default function FindYourIsoc() {
   return (
     <main id="main-content" tabIndex={-1} className="outline-none">
-      <PageIntro title="Find Your ISoc" />
+      <PageIntro
+        title={
+          <>
+            Find Your <span className="normal-case">ISoc</span>
+          </>
+        }
+        image={{ src: "/images/home/crowd.jpg" }}>
+        Wherever you study in the UK or Ireland, there is almost certainly an Islamic Society on your campus.
+      </PageIntro>
 
-      <section className="section section-flush bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-[var(--grid-gap)]">
             <div className="lg:col-span-6">
               <h2 className="type-heading-lg">Your ISoc Is Waiting For You</h2>
               <p className="type-body-md mt-8 max-w-[44ch]">
-                Wherever you study in the UK or Ireland, there is almost certainly an Islamic Society on your campus.
                 FOSIS affiliates over 150 ISocs across universities and colleges from Edinburgh to Exeter, and our
                 network spans 7 regional committees covering every corner of the country. Your ISoc is your home on
                 campus, a community, a support network, and a space to grow your faith alongside your studies.
@@ -72,7 +79,7 @@ export default function FindYourIsoc() {
         </div>
       </section>
 
-      <section id="directory" className="section bg-white">
+      <section id="directory" className="section bg-page">
         <div className="page-wrap">
           <SectionHead>Search ISocs</SectionHead>
           <Suspense fallback={null}>
@@ -81,7 +88,7 @@ export default function FindYourIsoc() {
         </div>
       </section>
 
-      <section className="section section-flush bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <SectionHead>No ISoc at Your University?</SectionHead>
           <h2 className="type-heading-md max-w-[16ch]">Can’t Find Yours?</h2>

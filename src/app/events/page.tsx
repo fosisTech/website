@@ -18,25 +18,25 @@ const TYPES = [
   {
     title: "Faith & Da’wah",
     body: "Discover Islam Week, national speaker tours featuring world-class Islamic scholars, Da’wah training days, and spiritual development retreats and camps.",
-    tone: "bg-gold text-ink",
+    tone: "bg-ink text-white",
   },
   {
     title: "Community & Social",
     body: "Regional dinners, sports tournaments, charity fundraisers including the national Charity Week for Orphans, and community gatherings that bring students together beyond the campus.",
-    tone: "bg-mist text-ink",
+    tone: "bg-surface text-fg",
   },
 ];
 
 export default function Events() {
   return (
     <main id="main-content" tabIndex={-1} className="outline-none">
-      <PageIntro title="Events" image={{ src: "/images/home/conference.jpg" }} lede="md">
+      <PageIntro title="Events" image={{ src: "/images/home/conference.jpg" }}>
         FOSIS runs over 100 national and regional events each year, from large-scale conferences to intimate training
         days, socials, dinners, sports tournaments, and Islamic camps. Our events bring Muslim students together from
         every corner of the UK and Ireland, building the connections and community that define the FOSIS experience.
       </PageIntro>
 
-      <section className="section section-flush bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <SectionHead>Calendar</SectionHead>
           <h2 className="type-heading-md mb-8 max-w-[20ch]">See our Luma Page below for all the Latest FOSIS Events</h2>
@@ -44,7 +44,7 @@ export default function Events() {
             title="FOSIS events calendar on Luma"
             src="https://luma.com/embed/calendar/cal-U05Qd0a3Ri06jpT/events"
             loading="lazy"
-            className="h-[34rem] w-full border border-ink lg:h-[44rem]"
+            className="h-[34rem] w-full border border-fg lg:h-[44rem]"
             allowFullScreen
           />
           <p className="type-body-sm mt-4">
@@ -60,7 +60,7 @@ export default function Events() {
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <SectionHead>Types of Events</SectionHead>
           <h2 className="type-heading-lg mb-12 lg:mb-20">Something for Every Student</h2>

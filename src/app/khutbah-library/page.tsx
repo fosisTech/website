@@ -12,11 +12,11 @@ export const metadata: Metadata = {
 export default function KhutbahLibraryPage() {
   return (
     <main id="main-content" tabIndex={-1} className="outline-none">
-      <PageIntro title="Khutbah Library">
+      <PageIntro title="Khutbah Library" image={{ src: "/images/home/brothers.jpg" }}>
         36 ready-to-deliver Friday khutbahs with standardised Arabic openings and full English. Built for schools,
         colleges &amp; campuses.
       </PageIntro>
-      <section className="section section-flush bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <KhutbahLibrary />
         </div>

@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main id="main-content" tabIndex={-1} className="outline-none">
-      <section className="bg-mist">
-        <div className="page-wrap pt-[calc(var(--nav-height)+3.75rem)] pb-[3.75rem] lg:pb-[6.25rem]">
+      <section className="bg-surface">
+        <div className="page-wrap pt-[calc(var(--nav-height)+3.75rem)] pb-[var(--section-pad)]">
           <div aria-hidden="true" className="rule" />
           <h1 className="type-heading-xl mt-6 lg:mt-8">Page not found</h1>
           <p className="type-body-lg mt-8 max-w-[30ch] lg:mt-12">
@@ -30,8 +30,8 @@ export default function NotFound() {
         </div>
       </section>
 
-      <section className="bg-white pb-[6.25rem] md:pb-[7.5rem] lg:pb-[10rem]">
-        <div className="page-wrap pt-[3.75rem] lg:pt-[6.25rem]">
+      <section className="section bg-page">
+        <div className="page-wrap">
           <div aria-hidden="true" className="rule" />
           <div className="mt-6 grid gap-6 lg:mt-8 lg:grid-cols-12 lg:gap-x-[var(--grid-gap)]">
             <h2 className="type-heading-md lg:col-span-5">Can&apos;t find what you need?</h2>

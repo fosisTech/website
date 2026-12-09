@@ -31,12 +31,12 @@ const CATEGORIES = [
 export default function FosisReport() {
   return (
     <main id="main-content" tabIndex={-1} className="outline-none">
-      <PageIntro title="FOSIS Report">
+      <PageIntro title="FOSIS Report" image={{ src: "/images/home/seminar.jpg" }}>
         A reporting portal for ISocs and Muslim students to submit incidents regarding ISoc issues, SU problems, or
         Islamophobia.
       </PageIntro>
 
-      <section className="section section-flush bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <p className="type-body-md max-w-[50ch]">
             The FOSIS Report is a confidential reporting portal for ISocs and Muslim students across the UK and Ireland.
@@ -51,14 +51,14 @@ export default function FosisReport() {
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <SectionHead>What Can I Report?</SectionHead>
           <p className="type-body-md mb-10 max-w-[44ch]">This portal is for reporting three categories of incident:</p>
           <ul className="grid gap-x-[var(--grid-gap)] lg:grid-cols-3">
             {CATEGORIES.map((category) => (
-              <li key={category.title} className="border-t border-ink py-6 lg:py-8">
-                <p className="type-label text-grey">{category.subtitle}</p>
+              <li key={category.title} className="border-t border-fg py-6 lg:py-8">
+                <p className="type-label text-muted">{category.subtitle}</p>
                 <h2 className="type-heading-sm mt-3">{category.title}</h2>
                 <p className="type-body-md mt-4">{category.body}</p>
               </li>
@@ -67,7 +67,7 @@ export default function FosisReport() {
         </div>
       </section>
 
-      <section className="section section-flush bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <SectionHead>Submit a Report</SectionHead>
           <p className="type-body-md mb-8 max-w-[50ch]">
@@ -78,7 +78,7 @@ export default function FosisReport() {
             title="FOSIS Report form"
             src="https://tally.so/embed/w5QE4d?hideTitle=1&alignLeft=1"
             loading="lazy"
-            className="h-[48rem] w-full border border-ink"
+            className="h-[48rem] w-full border border-fg"
           />
           <p className="type-body-sm mt-4">
             <a
@@ -93,7 +93,7 @@ export default function FosisReport() {
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <SectionHead>What Happens Next?</SectionHead>
           <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-[var(--grid-gap)]">

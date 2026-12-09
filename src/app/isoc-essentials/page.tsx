@@ -79,11 +79,11 @@ function PlusIcon() {
 export default function IsocEssentials() {
   return (
     <main id="main-content" tabIndex={-1} className="outline-none">
-      <PageIntro title="ISoc Essentials Hub">
+      <PageIntro title="ISoc Essentials Hub" image={{ src: "/images/home/lecture-hall.jpg" }}>
         60 Years of Institutional Knowledge in One Place
       </PageIntro>
 
-      <section className="section section-flush bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-[var(--grid-gap)]">
             <div className="lg:col-span-7">
@@ -97,7 +97,7 @@ export default function IsocEssentials() {
             </div>
             <ul className="grid gap-6 lg:col-span-4 lg:col-start-9">
               {STATS.map((stat) => (
-                <li key={stat.label} className="border-t border-ink pt-4">
+                <li key={stat.label} className="border-t border-fg pt-4">
                   <p className="type-heading-lg">{stat.value}</p>
                   <p className="type-label mt-2">{stat.label}</p>
                 </li>
@@ -107,7 +107,7 @@ export default function IsocEssentials() {
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <SectionHead>Curated with Ihsaan · Lead with Barakah</SectionHead>
           <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-[var(--grid-gap)]">
@@ -161,19 +161,19 @@ export default function IsocEssentials() {
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section bg-page">
         <div className="page-wrap">
           <SectionHead>A Shared History</SectionHead>
           <h2 className="type-heading-lg mb-12 lg:mb-20">The Legacy</h2>
           <div className="grid gap-[var(--grid-gap)] lg:grid-cols-2">
-            <blockquote className="flex flex-col gap-6 bg-gold p-6 text-ink lg:p-10">
+            <blockquote className="flex flex-col gap-6 bg-ink p-6 text-white lg:p-10">
               <p className="type-heading-xs">
                 “Who are we? And what do we want? We agreed on wanting to know our religion, a shared desire for service
                 to our faith.”
               </p>
               <footer className="type-label mt-auto">Dr. Ahmad Totonji · FOSIS Founder · 1963</footer>
             </blockquote>
-            <blockquote className="flex flex-col gap-6 bg-mist p-6 lg:p-10">
+            <blockquote className="flex flex-col gap-6 bg-surface p-6 lg:p-10">
               <p className="type-heading-xs">
                 “I finally felt a sense of belonging on campus. I finally found my community, my strength, and my
                 home.”
@@ -184,18 +184,18 @@ export default function IsocEssentials() {
         </div>
       </section>
 
-      <section className="section section-flush bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <SectionHead>The Pillars</SectionHead>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-[var(--grid-gap)]">
             <h2 className="type-heading-md max-w-[12ch] lg:col-span-5">Institutional Foundation</h2>
             <div className="lg:col-span-7">
               {FOUNDATIONS.map((item, index) => (
-                <details key={item.title} name="foundation" className="faq-item group border-t border-ink last:border-b">
+                <details key={item.title} name="foundation" className="faq-item group border-t border-fg last:border-b">
                   <summary className="type-heading-xs flex cursor-pointer list-none items-center justify-between gap-6 py-5 lg:py-6 [&::-webkit-details-marker]:hidden">
                     <span>
                       <span aria-hidden="true">{String(index + 1).padStart(2, "0")} </span>
-                      {item.title} <span className="text-grey">{item.subtitle}</span>
+                      {item.title} <span className="text-muted">{item.subtitle}</span>
                     </span>
                     <PlusIcon />
                   </summary>
@@ -207,7 +207,7 @@ export default function IsocEssentials() {
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <SectionHead>Mission &amp; Purpose</SectionHead>
           <h2 className="type-heading-lg">The Vision</h2>
@@ -217,8 +217,8 @@ export default function IsocEssentials() {
           </p>
           <ol className="mt-12 grid gap-x-[var(--grid-gap)] lg:mt-20 lg:grid-cols-3">
             {ROADMAP.map((step) => (
-              <li key={step.year} className="border-t border-ink py-6 lg:py-8">
-                <p className="type-heading-xs text-grey">{step.year}</p>
+              <li key={step.year} className="border-t border-fg py-6 lg:py-8">
+                <p className="type-heading-xs text-muted">{step.year}</p>
                 <h3 className="type-heading-sm mt-3">{step.title}</h3>
                 <p className="type-body-md mt-4">{step.body}</p>
               </li>
@@ -229,7 +229,7 @@ export default function IsocEssentials() {
         </div>
       </section>
 
-      <section className="section bg-mist">
+      <section className="section bg-surface">
         <div className="page-wrap">
           <SectionHead>Join the Team</SectionHead>
           <h2 className="type-heading-lg max-w-[16ch]">Join the IE Hub Team</h2>

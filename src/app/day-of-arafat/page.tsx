@@ -96,14 +96,14 @@ const APPS = [
 export default function DayOfArafat() {
   return (
     <main id="main-content" tabIndex={-1} className="outline-none">
-      <PageIntro title="The Day of Arafat">
+      <PageIntro title="The Day of Arafat" image={{ src: "/images/home/brothers.jpg" }}>
         A gentle, gathered space to prepare for, and walk through, the most blessed day of the year. Take what nourishes
         you, leave what doesn’t.
       </PageIntro>
 
-      <section className="section section-flush bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap grid gap-[var(--grid-gap)] lg:grid-cols-2">
-          <div className="bg-gold p-6 text-ink lg:p-10">
+          <div className="bg-ink p-6 text-white lg:p-10">
             <p className="type-heading-xs">Disclaimer.</p>
             <p className="type-body-md mt-3">
               This is just for inspiration, don’t feel pressured to do everything. Focus on what feels right for you and
@@ -111,7 +111,7 @@ export default function DayOfArafat() {
               your best.
             </p>
           </div>
-          <div className="bg-mist p-6 lg:p-10">
+          <div className="bg-surface p-6 lg:p-10">
             <p className="type-heading-xs">How to use this page.</p>
             <p className="type-body-md mt-3">
               Tick items off as you move through the day, the progress bar will fill as you go. Your ticks are saved in
@@ -121,19 +121,19 @@ export default function DayOfArafat() {
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <div className="mb-10 lg:mb-16">
             <h2 className="type-heading-lg">Virtues of the Day</h2>
           </div>
           <ol className="grid gap-x-[var(--grid-gap)] gap-y-12 lg:grid-cols-2">
             {VIRTUES.map((virtue) => (
-              <li key={virtue.title} className="border-t-[8px] border-ink pt-4 lg:border-t-[12px]">
+              <li key={virtue.title} className="border-t-[8px] border-fg pt-4 lg:border-t-[12px]">
                 <h3 className="type-heading-sm">{virtue.title}</h3>
                 <div className="type-body-md mt-4 flex flex-col gap-4">
                   {virtue.body?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                   {virtue.quote && (
-                    <blockquote className="border-l-4 border-ink pl-4">
+                    <blockquote className="border-l-4 border-fg pl-4">
                       <p>{virtue.quote.text}</p>
                       <footer className="type-label mt-2">{virtue.quote.source}</footer>
                     </blockquote>
@@ -148,13 +148,13 @@ export default function DayOfArafat() {
 
       <ArafatPlanner />
 
-      <section className="section bg-white">
+      <section className="section bg-page">
         <div className="page-wrap">
           <div className="mb-10 lg:mb-16">
             <h2 className="type-heading-lg">Useful Links</h2>
           </div>
           <div className="grid gap-[var(--grid-gap)] lg:grid-cols-2">
-            <div className="border-t-[8px] border-ink pt-4 lg:border-t-[12px]">
+            <div className="border-t-[8px] border-fg pt-4 lg:border-t-[12px]">
               <h3 className="type-heading-sm">Looking somewhere to donate?</h3>
               <p className="type-body-md mt-3">A few trusted appeals, give what you can, however small.</p>
               {APPEALS.map((group) => (
@@ -162,7 +162,7 @@ export default function DayOfArafat() {
                   <p className="type-label">{group.region}</p>
                   <ul className="type-body-md mt-2">
                     {group.links.map((link) => (
-                      <li key={link.href} className="border-t border-ink py-2 last:border-b">
+                      <li key={link.href} className="border-t border-fg py-2 last:border-b">
                         <a href={link.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
                           {link.label} ↗
                         </a>
@@ -173,7 +173,7 @@ export default function DayOfArafat() {
               ))}
               <p className="type-body-md mt-6 font-bold">Donating today is among the most beloved acts.</p>
             </div>
-            <div className="border-t-[8px] border-ink pt-4 lg:border-t-[12px]">
+            <div className="border-t-[8px] border-fg pt-4 lg:border-t-[12px]">
               <h3 className="type-heading-sm">App for Dua and Dhikr</h3>
               <p className="type-body-md mt-3">
                 You can use this for morning and evening adkhar, it also includes many other duas from the sunnah.
@@ -181,7 +181,7 @@ export default function DayOfArafat() {
               {APPS.map((app) => (
                 <div key={app.platform} className="mt-6">
                   <p className="type-label">{app.platform}</p>
-                  <p className="type-body-md mt-2 border-y border-ink py-2">
+                  <p className="type-body-md mt-2 border-y border-fg py-2">
                     <a href={app.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
                       {app.label} ↗
                     </a>

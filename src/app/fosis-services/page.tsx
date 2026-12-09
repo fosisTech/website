@@ -104,19 +104,19 @@ function Ticks({ items }: { items: string[] }) {
 export default function FosisServices() {
   return (
     <main id="main-content" tabIndex={-1} className="outline-none">
-      <PageIntro title="FOSIS Services">
+      <PageIntro title="FOSIS Services" image={{ src: "/images/home/seminar.jpg" }}>
         One affiliation, everything your Islamic Society needs to thrive: training, advocacy, resources, and a national
         network of 110+ ISocs behind you.
       </PageIntro>
 
-      <section className="section section-flush bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <p className="type-heading-md max-w-[20ch]">Your Islamic Society should never have to figure it out alone.</p>
           <ul className="mt-12 grid gap-10 md:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-0">
             {STATS.map((stat) => (
               <li
                 key={stat.label}
-                className="flex flex-col gap-2 border-t border-ink pt-6 lg:border-t-0 lg:border-l lg:pl-[var(--grid-gap)] lg:first:border-l-0 lg:first:pl-0"
+                className="flex flex-col gap-2 border-t border-fg pt-6 lg:border-t-0 lg:border-l lg:pl-[var(--grid-gap)] lg:first:border-l-0 lg:first:pl-0"
               >
                 <p className="type-heading-lg">{stat.value}</p>
                 <p className="type-body-sm">{stat.label}</p>
@@ -144,14 +144,14 @@ export default function FosisServices() {
                 <div className="type-body-md">
                   <Ticks items={pillar.items} />
                 </div>
-                {pillar.note && <p className="type-body-sm bg-white p-4 text-ink">{pillar.note}</p>}
+                {pillar.note && <p className="type-body-sm bg-page p-4 text-fg">{pillar.note}</p>}
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section bg-page">
         <div className="page-wrap">
           <SectionHead>Our Commitments</SectionHead>
           <h2 className="type-heading-lg mb-4 max-w-[16ch]">Built on four commitments to the Ummah</h2>
@@ -160,7 +160,7 @@ export default function FosisServices() {
           </p>
           <ul className="grid gap-x-[var(--grid-gap)] md:grid-cols-2 lg:grid-cols-4">
             {COMMITMENTS.map((commitment) => (
-              <li key={commitment.title} className="border-t border-ink py-6 lg:py-8">
+              <li key={commitment.title} className="border-t border-fg py-6 lg:py-8">
                 <h3 className="type-heading-sm">{commitment.title}</h3>
                 <p className="type-body-md mt-3">{commitment.body}</p>
               </li>
@@ -169,7 +169,7 @@ export default function FosisServices() {
         </div>
       </section>
 
-      <section className="section bg-gold text-ink">
+      <section className="section bg-ink text-white">
         <div className="page-wrap">
           <SectionHead>Affiliation Fees</SectionHead>
           <h2 className="type-heading-lg max-w-[14ch]">One fee. Everything included.</h2>
@@ -178,7 +178,7 @@ export default function FosisServices() {
           </p>
           <ul className="mt-12 grid gap-[var(--grid-gap)] lg:mt-20 lg:grid-cols-3">
             {FEES.map((fee) => (
-              <li key={fee.label} className="flex flex-col gap-2 bg-white p-6 lg:p-10">
+              <li key={fee.label} className="flex flex-col gap-2 bg-page p-6 text-fg lg:p-10">
                 <p className="type-label">{fee.label}</p>
                 <p className="type-heading-lg">{fee.price}</p>
                 <p className="type-body-md">{fee.who}</p>
@@ -191,7 +191,7 @@ export default function FosisServices() {
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section bg-page">
         <div className="page-wrap">
           <SectionHead>In Return</SectionHead>
           <h2 className="type-heading-lg max-w-[16ch]">A partnership, not a transaction</h2>

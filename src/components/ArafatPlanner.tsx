@@ -124,16 +124,16 @@ function useSaved(): [Saved, (next: Saved) => void] {
 
 function Checkbox({ id, label, checked, onChange }: { id: string; label: string; checked: boolean; onChange: () => void }) {
   return (
-    <li className="border-t border-ink first:border-t-0">
+    <li className="border-t border-fg first:border-t-0">
       <label className="flex cursor-pointer items-start gap-4 py-3">
         <input
           type="checkbox"
           id={id}
           checked={checked}
           onChange={onChange}
-          className="mt-1 size-5 shrink-0 appearance-none border border-ink checked:bg-ink"
+          className="mt-1 size-5 shrink-0 appearance-none border border-fg checked:bg-action"
         />
-        <span className={checked ? "text-grey line-through" : ""}>{label}</span>
+        <span className={checked ? "text-muted line-through" : ""}>{label}</span>
       </label>
     </li>
   );
@@ -163,7 +163,7 @@ export function ArafatPlanner() {
 
   function renderBlock(block: Block) {
     return (
-      <div key={block.title} className="border-t-[8px] border-ink pt-4 lg:border-t-[12px]">
+      <div key={block.title} className="border-t-[8px] border-fg pt-4 lg:border-t-[12px]">
         <h3 className="type-heading-sm">{block.title}</h3>
         {block.subtitle && <p className="type-label mt-2">{block.subtitle}</p>}
         {block.note && <p className="type-body-sm mt-3">{block.note}</p>}
@@ -179,14 +179,14 @@ export function ArafatPlanner() {
 
   return (
     <>
-      <div className="sticky top-[var(--nav-height)] z-30 border-b border-ink bg-white">
+      <div className="sticky top-[var(--nav-height)] z-30 border-b border-fg bg-page">
         <div className="page-wrap flex items-center gap-4 py-3">
           <p className="type-label">Your day</p>
           <progress
             max={Math.max(total, 1)}
             value={done}
             aria-label="Your day progress"
-            className="h-2 flex-1 appearance-none [&::-moz-progress-bar]:bg-ink [&::-webkit-progress-bar]:bg-mist [&::-webkit-progress-value]:bg-ink"
+            className="h-2 flex-1 appearance-none [&::-moz-progress-bar]:bg-action [&::-webkit-progress-bar]:bg-surface [&::-webkit-progress-value]:bg-action"
           />
           <p aria-live="polite" className="type-label tabular-nums">
             {done} / {total}
@@ -195,19 +195,19 @@ export function ArafatPlanner() {
             type="button"
             title="Reset all checkboxes"
             onClick={() => save({ ...saved, done: [] })}
-            className="type-label border border-ink px-3 py-2 hover:bg-ink hover:text-white"
+            className="type-label border border-fg px-3 py-2 hover:bg-action hover:text-on-action"
           >
             Reset
           </button>
         </div>
       </div>
 
-      <section className="section bg-white">
+      <section className="section bg-page">
         <div className="page-wrap">
           <SectionLabel title="Preparing for the Day" />
           <div className="grid gap-[var(--grid-gap)] lg:grid-cols-2">
             {renderBlock(BEFORE)}
-            <div className="border-t-[8px] border-ink pt-4 lg:border-t-[12px]">
+            <div className="border-t-[8px] border-fg pt-4 lg:border-t-[12px]">
               <h3 className="type-heading-sm">Clear the deck</h3>
               <p className="type-body-sm mt-3">
                 Complete any outstanding tasks so you are not burdened with them during the day of Arafat.
@@ -232,7 +232,7 @@ export function ArafatPlanner() {
                   value={draft}
                   onChange={(event) => setDraft(event.target.value)}
                   placeholder="Add outstanding to-do…"
-                  className="type-body-md min-w-0 flex-1 border-b border-ink bg-transparent py-2"
+                  className="type-body-md min-w-0 flex-1 border-b border-fg bg-transparent py-2"
                 />
                 <button type="submit" className="btn btn-outline-ink">
                   Add
@@ -243,7 +243,7 @@ export function ArafatPlanner() {
         </div>
       </section>
 
-      <section className="section bg-mist">
+      <section className="section bg-surface">
         <div className="page-wrap">
           <SectionLabel title="A Suggested Timetable" />
           <div className="grid gap-[var(--grid-gap)] md:grid-cols-2">{TIMETABLE.map(renderBlock)}</div>

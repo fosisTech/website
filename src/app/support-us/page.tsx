@@ -42,24 +42,27 @@ const REACH = [
 export default function SupportUs() {
   return (
     <main id="main-content" tabIndex={-1} className="outline-none">
-      <PageIntro title="Support FOSIS" tone="gold">
-        Your generosity helps us serve over 350,000 Muslim students across every campus in the UK. Every contribution
-        strengthens our advocacy, programmes, and community.
-        <span className="mt-8 block">
-          <ButtonLink href="#fosis-donate-options" variant="navy">
+      <PageIntro
+        title="Support FOSIS"
+        image={{ src: "/images/home/crowd.jpg" }}
+        actions={
+          <ButtonLink href="#fosis-donate-options" variant="white">
             Donate Now
           </ButtonLink>
-        </span>
+        }
+      >
+        Your generosity helps us serve over 350,000 Muslim students across every campus in the UK. Every contribution
+        strengthens our advocacy, programmes, and community.
       </PageIntro>
 
-      <section className="section section-flush bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <SectionHead>Your Impact</SectionHead>
           <h2 className="type-heading-lg mb-12 lg:mb-20">What Your Support Enables</h2>
           <ol className="grid gap-x-[var(--grid-gap)] lg:grid-cols-3">
             {IMPACT.map((item, index) => (
-              <li key={item.title} className="border-t border-ink py-6 lg:py-8">
-                <p aria-hidden="true" className="type-heading-xs text-grey">
+              <li key={item.title} className="border-t border-fg py-6 lg:py-8">
+                <p aria-hidden="true" className="type-heading-xs text-muted">
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <h3 className="type-heading-sm mt-4">{item.title}</h3>
@@ -79,7 +82,7 @@ export default function SupportUs() {
             students.
           </p>
           <div className="mt-12 grid gap-[var(--grid-gap)] lg:mt-20 lg:grid-cols-2">
-            <article className="flex flex-col gap-5 bg-white p-6 text-ink lg:p-10">
+            <article className="flex flex-col gap-5 bg-page p-6 text-fg lg:p-10">
               <p className="type-label">One-Off Donation</p>
               <p className="type-body-md">
                 Make a single donation of any amount to support FOSIS and the work we do for Muslim students across the
@@ -91,7 +94,7 @@ export default function SupportUs() {
                 </ButtonLink>
               </div>
             </article>
-            <article className="flex flex-col gap-5 bg-gold p-6 text-ink lg:p-10">
+            <article className="flex flex-col gap-5 bg-ink p-6 text-white lg:p-10">
               <p className="type-label">Sadaqah Jariyah</p>
               <h3 className="type-heading-xs">Donate to the FOSIS Waqf</h3>
               <p className="type-body-md">
@@ -108,13 +111,13 @@ export default function SupportUs() {
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section bg-page">
         <div className="page-wrap">
           <SectionHead>Other Ways to Help</SectionHead>
           <p className="type-body-md mb-10 max-w-[34ch]">Volunteering, partnerships, and in-kind support.</p>
           <ul className="grid gap-x-[var(--grid-gap)] lg:grid-cols-3">
             {OTHER_WAYS.map((item) => (
-              <li key={item.title} className="border-t border-ink py-6 lg:py-8">
+              <li key={item.title} className="border-t border-fg py-6 lg:py-8">
                 <h3 className="type-heading-xs">{item.title}</h3>
                 <p className="type-body-md mt-3">{item.body}</p>
               </li>
@@ -128,14 +131,14 @@ export default function SupportUs() {
         </div>
       </section>
 
-      <section className="section bg-mist">
+      <section className="section bg-surface">
         <div className="page-wrap">
           <SectionHead>Our Reach</SectionHead>
           <ul className="grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-0">
             {REACH.map((stat) => (
               <li
                 key={stat.label}
-                className="flex flex-col gap-3 border-t border-ink pt-6 lg:border-t-0 lg:border-l lg:pl-[var(--grid-gap)] lg:first:border-l-0 lg:first:pl-0"
+                className="flex flex-col gap-3 border-t border-fg pt-6 lg:border-t-0 lg:border-l lg:pl-[var(--grid-gap)] lg:first:border-l-0 lg:first:pl-0"
               >
                 <p className="type-heading-lg">{stat.value}</p>
                 <p className="type-heading-xs">{stat.label}</p>
@@ -146,7 +149,7 @@ export default function SupportUs() {
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section bg-page">
         <div className="page-wrap">
           <SectionHead>Transparency &amp; Trust</SectionHead>
           <h2 className="type-heading-lg max-w-[14ch]">A Registered Charity You Can Trust</h2>

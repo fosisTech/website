@@ -22,26 +22,26 @@ const CONTACTS = [
 export default function ContactUs() {
   return (
     <main id="main-content" tabIndex={-1} className="outline-none">
-      <PageIntro title="Contact Us">
+      <PageIntro title="Contact Us" image={{ src: "/images/home/brothers.jpg" }}>
         We would love to hear from you. Whether you are a student, an ISoc leader, a media professional, or a prospective
         partner, get in touch with the right team using the details below.
       </PageIntro>
 
-      <section className="section section-flush bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <SectionHead>Send Us a Message</SectionHead>
           <div className="grid gap-[var(--grid-gap)] lg:grid-cols-12">
-            <ContactCard />
+            <ContactCard className="lg:col-span-7" />
           </div>
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <SectionHead>Direct Contacts</SectionHead>
           <ul className="grid gap-x-[var(--grid-gap)] md:grid-cols-2 lg:grid-cols-3">
             {CONTACTS.map((contact) => (
-              <li key={contact.email} className="border-t border-ink py-6 lg:py-8">
+              <li key={contact.email} className="border-t border-fg py-6 lg:py-8">
                 <h2 className="type-heading-xs">{contact.label}</h2>
                 <a href={`mailto:${contact.email}`} className="type-body-md mt-3 inline-block break-all underline underline-offset-4">
                   {contact.email}
@@ -52,7 +52,7 @@ export default function ContactUs() {
         </div>
       </section>
 
-      <section className="section section-flush bg-white">
+      <section className="section section-flush bg-page">
         <div className="page-wrap">
           <SectionHead>Find Us</SectionHead>
           <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-[var(--grid-gap)]">

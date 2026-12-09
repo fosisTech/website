@@ -12,7 +12,7 @@ export type Article = {
 };
 
 /** Colour panel used where an article has no photo. Cycles through the palette. */
-export const PANEL_TONES = ["bg-navy", "bg-navy-mid", "bg-gold", "bg-mist"] as const;
+export const PANEL_TONES = ["bg-navy", "bg-navy-mid", "bg-ink", "bg-surface"] as const;
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
