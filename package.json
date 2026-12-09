@@ -17,6 +17,7 @@
     "test:e2e": "bun e2e/run.ts"
   },
   "dependencies": {
+    "@fontsource/clarity-city": "5.3.1",
     "@tailwindcss/postcss": "^4.3.4",
     "next": "16.4.5",
     "react": "^19.3.1",
