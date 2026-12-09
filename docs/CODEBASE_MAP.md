@@ -18,8 +18,9 @@ Local checkout: `fosis-website`. Started from the GitHub template `mwijanarko1/t
 
 | Path | Role |
 |------|------|
-| `src/app/layout.tsx` | Root layout: Encode Sans Condensed, Frank Ruhl Libre, Inter and Amiri fonts, viewport theme colors, SEO metadata (`metadataBase`, canonical, Open Graph, Twitter, robots), `Organization` JSON-LD, skip link, `SiteHeader`, `SupportBand`, `SiteFooter` |
-| `src/app/page.tsx` | Home route: hero with `HeroVideo`, Get Started cards, network, latest articles, `NewsletterBand`, projects, `FaqSection`, contact |
+| `src/app/layout.tsx` | Root layout: Encode Sans Condensed, Frank Ruhl Libre, Inter and Amiri fonts, viewport theme colors, SEO metadata (`metadataBase`, canonical, Open Graph, Twitter, robots), `Organization` JSON-LD, skip link, `SiteHeader`, `NewsletterBand`, `SiteFooter` |
+| `src/app/page.tsx` | Home route: `IsocMapHero`, stacked feature cards, ISoc statement, `ProjectIndex`, latest articles, `FaqSection`, contact |
+| `src/components/ProjectIndex.tsx` | Oversized project list with a picture that follows the name in the middle of the screen |
 | `src/app/globals.css` | Tailwind v4 entry (`@import "tailwindcss"`), `@theme` colour and typography tokens, shared utilities |
 | `src/lib/site.ts` | Site constants (`SITE_URL`, name, description, `sameAs`), `SITEMAP_PATHS`, and `isIndexable()` |
 | `src/app/robots.ts` | `robots.txt`: allow all plus AI crawler block list on production, disallow all elsewhere |
@@ -29,11 +30,12 @@ Local checkout: `fosis-website`. Started from the GitHub template `mwijanarko1/t
 | `src/app/favicon.ico` | App favicon (16, 32, 48 px), generated from the FOSIS logo |
 | `src/app/apple-icon.png` | 180 px Apple touch icon, from the FOSIS logo |
 | `src/components/SiteHeader.tsx` | Fixed header: transparent over the hero, white bar on scroll, desktop dropdown nav, mobile drawer (focus trap, Escape, scroll lock) |
-| `src/components/SupportBand.tsx` | "Support FOSIS" donate band, rendered by the root layout on every page directly above the footer (same navy field) |
-| `src/components/SiteFooter.tsx` | Navy footer: link columns, socials, legal line |
-| `src/components/HeroVideo.tsx` | Muted looping hero video with pause button; stays paused under `prefers-reduced-motion` |
+| `src/components/SiteFooter.tsx` | Navy footer: brand beside the link columns and socials, then legal line and theme button |
+| `src/components/ThemeToggle.tsx` | Client button that switches light and dark and saves the choice in `localStorage`; the root layout applies it before paint |
+| `src/components/isoc-map/` | Home hero: scroll-driven WebGL map of every ISoc (`IsocMapHero` builds the city list, `IsocMap` runs the story, `world.ts` draws it) |
+| `src/components/Logo.tsx` | FOSIS mark drawn as a mask, Navy on light and White on dark |
 | `src/components/FaqSection.tsx` | Home FAQ accordion (native `details`, one open at a time), placed above the contact section |
-| `src/components/NewsletterBand.tsx` | Home newsletter signup (obama.org "Be an Insider" pattern). The form is not wired to a provider yet |
+| `src/components/NewsletterBand.tsx` | Email-only newsletter signup, rendered by the root layout on every page directly above the footer (same navy field). The form is not wired to a provider yet |
 | `src/components/ui.tsx` | `ButtonLink`, `ArrowLink`, `SectionHead` (heavy rule plus condensed label) |
 | `src/components/ArafatPlanner.tsx` | Day of Arafat checklist. Ticks, added tasks and progress persist in `localStorage` and survive malformed or blocked storage |
 | `src/components/ArticleBody.tsx` | Renders an article's Markdown body from `src/content/articles/` |
@@ -79,7 +81,7 @@ Local checkout: `fosis-website`. Started from the GitHub template `mwijanarko1/t
 
 | Route | Source |
 |-------|--------|
-| `/` | `src/app/page.tsx` (hero, get-started feature cards, network, news, projects list, support, contact) |
+| `/` | `src/app/page.tsx` (map hero, stacked cards, ISoc statement, project list, news, FAQ, contact) |
 | `/about-us/` | `src/app/about-us/page.tsx` (intro, mission, statistics, three pillars) |
 | `/YYYY/MM/DD/slug/` | `src/app/[year]/[month]/[day]/[slug]/page.tsx`, one page per article in `src/lib/articles.ts` (static params, other paths 404). Body Markdown lives in `src/content/articles/`, rendered by `src/components/ArticleBody.tsx` |
 | `/articles/` | `src/app/articles/page.tsx` (card grid modelled on obama.org/stories/all, Stay Informed band; single page, no pagination or filter) |
@@ -117,9 +119,9 @@ Local checkout: `fosis-website`. Started from the GitHub template `mwijanarko1/t
 
 ## Design decisions
 
-- The home section order follows obama.org's homepage: hero, feature cards (Visit), news cards (Latest), projects list (Programs), donate band, contact details. The mission statement, statistics and pillars live on `/about-us/`. Network stays on home. The newsletter band is built but its form is not connected to a provider. The announcement bar is not built because there is no real announcement.
-- The home page copies the obama.org visual language from `DESIGN.md`: navy `#1a4a7a` (the old FOSIS theme's light navy, close to the FOSIS Instagram blue), gold `#fbbf24` panels and mist `#eef1f6` bands, heavy section rules, split hero headline, oversized condensed type, square buttons, radiating line panel.
-- Navy `#1a4a7a` is the one dark brand colour (fields, footer, buttons). A slightly darker `navy-mid` `#143a6b` is used for alternating panels. The old FOSIS gold is not used; the accent is the brighter `#fbbf24`.
+- The home section order follows obama.org's homepage: hero, feature cards (Visit), news cards (Latest), projects list (Programs), contact details. The mission statement, statistics and pillars live on `/about-us/`. Network stays on home. The newsletter band is built but its form is not connected to a provider. The announcement bar is not built because there is no real announcement.
+- The visual language follows `DESIGN.md`: Gaspar layout and type (Clarity City, regular-weight display) in navy, black and white, with light and dark following the device unless the footer button (`ThemeToggle`) saves a choice.
+- Navy `#1a4a7a` is the brand colour (fields, buttons, links). `navy-mid` `#143a6b` and black are used for neighbouring panels. There is no warm accent.
 - Fonts are free lookalikes loaded with `next/font`: Encode Sans Condensed 700 (display, closest measured width and weight to Gotham Condensed Bold), Frank Ruhl Libre 400 (body, narrow and dense like Chronicle Text), Inter 500 (labels). Gotham and Chronicle are licensed and not used.
 - Copy comes from `docs/fosis-site/content/`: `home.md` (mission, statistics, pillars, network), `find-your-isoc.md`, `isoc-affiliations.md`, `ihsaan-careers.md` and `book-islamophobia-training.md` (feature cards, the Ihsaan and training lines are short synopses), `articles.md` (news), `support-us.md` and `contact-us.md`. Photos come from `docs/fosis-site/images/`.
 
