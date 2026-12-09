@@ -1,18 +1,19 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { DriftImage } from "@/components/editorial";
+import { Reveal } from "@/components/motion";
 
 export function ArrowIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M4 12h16M14 6l6 6-6 6" />
+      <path d="M7 17L17 7M8 7h9v9" />
     </svg>
   );
 }
 
 type ButtonLinkProps = {
   href: string;
-  variant: "navy" | "ink" | "white" | "outline-ink" | "outline-white";
+  variant: "navy" | "ink" | "black" | "white" | "outline-ink" | "outline-white";
   children: ReactNode;
   /** Off-site link: opens in a new tab. */
   external?: boolean;
@@ -24,14 +25,12 @@ export function ButtonLink({ href, variant, children, external = false }: Button
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={`btn btn-${variant}`}>
         {children}
-        <ArrowIcon />
       </a>
     );
   }
   return (
     <Link href={href} prefetch={false} className={`btn btn-${variant}`}>
       {children}
-      <ArrowIcon />
     </Link>
   );
 }
@@ -45,7 +44,7 @@ export function ArrowLink({ href, children }: { href: string; children: ReactNod
   );
 }
 
-/** Heavy bar plus a condensed section label, the obama.org section opener. */
+/** Thin rule plus a section title. */
 export function SectionHead({ children }: { children: ReactNode }) {
   return (
     <div className="mb-10 lg:mb-16">
@@ -55,46 +54,39 @@ export function SectionHead({ children }: { children: ReactNode }) {
   );
 }
 
-/** Top of an inner page: large condensed title and a serif lede, clear of the fixed header. With `image`, a wide photo follows the title (the obama.org programs pattern). `tone="gold"` puts the title on a colour field instead. */
+/**
+ * Top of every inner page: a full-bleed photo under a dark wash, title and lede at the foot.
+ * The header reads this section as dark (`data-hero`), so it switches to light text over it.
+ */
 export function PageIntro({
   title,
   children,
-  size = "xl",
   image,
-  tone = "white",
-  lede = "lg",
+  actions,
 }: {
   title: ReactNode;
-  children?: ReactNode;
-  /** "lg" for titles whose longest word would overflow a phone at the xl size. */
-  size?: "xl" | "lg";
-  image?: { src: string; position?: string };
-  tone?: "white" | "gold";
-  /** "md" for a lede that runs to a full paragraph. */
-  lede?: "lg" | "md";
+  children: ReactNode;
+  image: { src: string; position?: string };
+  actions?: ReactNode;
 }) {
   return (
-    <section className={tone === "gold" ? "bg-gold text-ink" : "bg-white"}>
-      <div className="page-wrap pt-[calc(var(--nav-height)+3.75rem)] pb-[3.75rem] lg:pb-20">
-        <h1 className={size === "lg" ? "type-heading-lg" : "type-heading-xl"}>{title}</h1>
-        {children && (
-          <p className={lede === "md" ? "type-body-md mt-8 max-w-[50ch] lg:mt-12" : "type-body-lg mt-8 max-w-[30ch] lg:mt-12"}>
-            {children}
-          </p>
-        )}
-        {image && (
-          <div className="relative mt-12 aspect-[3/2] overflow-hidden md:aspect-[2/1] lg:mt-20 lg:aspect-[21/9]">
-            <Image
-              src={image.src}
-              alt=""
-              role="presentation"
-              fill
-              priority
-              sizes="(min-width: 1920px) 1800px, 100vw"
-              className={`object-cover ${image.position ?? "object-center"}`}
-            />
-          </div>
-        )}
+    <section
+      data-hero="dark"
+      className="relative isolate mb-[var(--section-pad)] flex min-h-[88svh] flex-col justify-end overflow-hidden bg-navy text-white lg:min-h-svh"
+    >
+      <DriftImage src={image.src} position={image.position} sizes="100vw" priority />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.82),rgb(0_0_0/0.3)_55%,rgb(0_0_0/0.4))]"
+      />
+      <div className="page-wrap relative z-10 pt-[calc(var(--nav-height)+3.75rem)] pb-12 lg:pb-16">
+        <Reveal>
+          <h1 className="type-heading-xl uppercase">{title}</h1>
+        </Reveal>
+        <Reveal delay={150}>
+          <p className="type-body-md mt-6 max-w-[40ch] lg:mt-8">{children}</p>
+          {actions && <div className="mt-8 flex flex-wrap gap-4">{actions}</div>}
+        </Reveal>
       </div>
     </section>
   );

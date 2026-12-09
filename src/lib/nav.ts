@@ -5,7 +5,7 @@ export type NavItem = NavLeaf & { children?: NavLeaf[] };
 
 export const NAV_ITEMS: NavItem[] = [
   {
-    label: "About",
+    label: "What's FOSIS?",
     href: "/about-us/",
     children: [
       { label: "About Us", href: "/about-us/" },
@@ -30,6 +30,14 @@ export const NAV_ITEMS: NavItem[] = [
       { label: "ISoc Affiliations", href: "/isoc-affiliations/" },
       { label: "ISoc Resources", href: "/isoc-essentials/" },
       { label: "FOSIS Services", href: "/fosis-services/" },
+    ],
+  },
+  {
+    label: "For Student Unions",
+    href: "#",
+    children: [
+      { label: "Book Islamophobia Training", href: "/book-islamophobia-training/" },
+      { label: "Sabbatical Officer Network", href: "/sabbatical-officer-network/" },
     ],
   },
   { label: "Projects", href: "/join-team-fosis/" },

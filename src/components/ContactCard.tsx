@@ -2,15 +2,14 @@
 
 import { useId } from "react";
 import { FormField } from "@/components/FormField";
-import { ArrowIcon } from "@/components/ui";
 
 const CONTACT_EMAIL = "info@fosis.org.uk";
 
 /**
- * Contact form card. There is no mail backend yet, so Send opens the visitor's email app with the
+ * Contact form on large single-rule fields, no card. There is no mail backend yet, so Send opens the visitor's email app with the
  * message filled in and addressed to the general enquiries inbox.
  */
-export function ContactCard() {
+export function ContactCard({ className = "" }: { className?: string }) {
   const id = useId();
 
   function send(event: React.FormEvent<HTMLFormElement>) {
@@ -25,17 +24,15 @@ export function ContactCard() {
   }
 
   return (
-    <form onSubmit={send} className="flex flex-col gap-2 bg-paper p-6 text-ink lg:col-span-7 lg:p-10">
-      <p className="type-label">Send us a message</p>
-      <div className="mt-4 grid gap-x-[var(--grid-gap)] gap-y-2 md:grid-cols-2">
-        <FormField id={`${id}-name`} name="name" label="Name" autoComplete="name" required />
-        <FormField id={`${id}-email`} name="email" label="Email" type="email" autoComplete="email" required />
+    <form onSubmit={send} className={`flex flex-col gap-6 text-fg ${className}`}>
+      <div className="grid gap-6 md:grid-cols-2 md:gap-x-[var(--grid-gap)]">
+        <FormField variant="line" id={`${id}-name`} name="name" label="Name" autoComplete="name" required />
+        <FormField variant="line" id={`${id}-email`} name="email" label="Email" type="email" autoComplete="email" required />
       </div>
-      <FormField id={`${id}-message`} name="message" label="How can we help?" multiline required />
-      <div className="mt-6 flex justify-end">
+      <FormField variant="line" id={`${id}-message`} name="message" label="How can we help?" multiline required />
+      <div className="mt-4 flex">
         <button type="submit" className="btn btn-navy">
           Send
-          <ArrowIcon />
         </button>
       </div>
     </form>

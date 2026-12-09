@@ -1,43 +1,205 @@
 @import "tailwindcss";
 
-/* Breakpoints and tokens follow DESIGN.md (grid, spacing) with FOSIS brand colours. */
+/* Tokens follow DESIGN.md: navy, black and white. */
 @theme inline {
   --breakpoint-sm: 20rem;
   --breakpoint-md: 42.5rem;
   --breakpoint-lg: 75rem;
   --breakpoint-xl: 120rem;
 
-  --color-ink: #000000;
-  --color-navy: #1a4a7a;
-  --color-navy-mid: #143a6b;
-  --color-gold: #fbbf24;
-  --color-mist: #eef1f6;
-  --color-paper: #f3f3ee;
-  --color-grey: #727679;
-
-  --font-display: var(--font-display-face), "Arial Narrow", system-ui, sans-serif;
-  --font-serif: var(--font-serif-face), Georgia, serif;
-  --font-label: var(--font-inter), system-ui, sans-serif;
+  --font-sans: "Clarity City", system-ui, sans-serif;
+  --font-display: "Clarity City", system-ui, sans-serif;
+  --font-serif: "Clarity City", system-ui, sans-serif;
+  --font-label: "Clarity City", system-ui, sans-serif;
+  --font-meta: var(--font-meta-face), ui-monospace, monospace;
   --font-arabic: var(--font-arabic-face), "Geeza Pro", serif;
 }
 
+/* Not inline: utilities read these as variables, so a theme or a surface can change them. */
+@theme static {
+  /* FOSIS brand, fixed in both modes. */
+  --color-navy: #1a4a7a;
+  --color-navy-mid: #143a6b;
+  --color-ink: #000000;
+  --color-night: #061526;
+  --color-night-surface: #0a2240;
+  --color-mist: #eef1f6;
+
+  /* Light values. :root below switches them for dark mode. */
+  --color-page: #ffffff;
+  --color-surface: #eef1f6;
+  --color-fg: #000000;
+  --color-muted: #4f5a68;
+  /* Solid buttons, links and the logo. */
+  --color-action: #1a4a7a;
+  --color-on-action: #ffffff;
+}
+
+/* Follows the device until the footer button saves a choice in data-theme. */
 :root {
-  --grid-gap: 1.875rem;
-  --grid-margin: 1.875rem;
-  --nav-height: 92px;
+  color-scheme: light dark;
+  --color-page: light-dark(#ffffff, #061526);
+  --color-surface: light-dark(#eef1f6, #0a2240);
+  --color-fg: light-dark(#000000, #ffffff);
+  --color-muted: light-dark(#4f5a68, #a9b8cc);
+  --color-action: light-dark(#1a4a7a, #ffffff);
+  --color-on-action: light-dark(#ffffff, #000000);
+  --theme-action: light-dark(#1a4a7a, #ffffff);
+  --theme-on-action: light-dark(#ffffff, #000000);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* A card or section on the theme's own surfaces, including one inside a dark field. */
+.bg-page,
+.bg-surface {
+  --color-action: var(--theme-action);
+  --color-on-action: var(--theme-on-action);
+}
+
+/* Dark in both modes, so actions on them are White. */
+.bg-navy,
+.bg-navy-mid,
+.bg-night,
+.bg-ink {
+  --color-action: #ffffff;
+  --color-on-action: #000000;
+}
+
+/* The header while it sits over a dark hero. */
+.on-dark {
+  --color-page: #061526;
+  --color-surface: #0a2240;
+  --color-fg: #ffffff;
+  --color-action: #ffffff;
+  --color-on-action: #000000;
+}
+
+/* ToneStage: one backdrop whose colour and text colour change together as sections scroll past. */
+.tone-stage[data-tone] > * {
+  background-color: transparent;
+  color: inherit;
+}
+
+.tone-stage[data-tone="night"] {
+  --stage-bg: var(--color-night);
+  --stage-fg: #ffffff;
+}
+
+.tone-stage[data-tone="page"] {
+  --stage-bg: var(--color-page);
+  --stage-fg: var(--color-fg);
+}
+
+.tone-stage[data-tone] {
+  background-color: var(--stage-bg);
+  color: var(--stage-fg);
+}
+
+.tone-stage[data-ready] {
+  transition: background-color 750ms cubic-bezier(0.65, 0, 0.35, 1), color 750ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Outline buttons on white would vanish once the backdrop turns light, so they follow it. */
+.tone-stage[data-tone] .btn-outline-white {
+  background: transparent;
+  border-color: var(--stage-fg);
+  color: var(--stage-fg);
+}
+.tone-stage[data-tone] .btn-outline-white:hover {
+  background: var(--stage-fg);
+  color: var(--stage-bg);
+}
+
+/* Softens the backdrop behind words that sit over moving pictures. */
+.tone-halo {
+  background-color: color-mix(in srgb, var(--stage-bg, var(--color-night)) 85%, transparent);
+  transition: background-color 750ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tone-stage[data-ready],
+  .tone-halo {
+    transition: none;
+  }
+}
+
+/* Page change: the old page leaves upward as the new one rises from below. The header stays put. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-group(.page-out),
+::view-transition-group(.page-in) {
+  animation-duration: 700ms;
+}
+
+::view-transition-old(.page-out) {
+  animation: 700ms cubic-bezier(0.65, 0, 0.35, 1) both page-leave;
+}
+
+::view-transition-new(.page-in) {
+  animation: 700ms cubic-bezier(0.65, 0, 0.35, 1) both page-arrive;
+}
+
+@keyframes page-leave {
+  to {
+    translate: 0 -100vh;
+  }
+}
+
+@keyframes page-arrive {
+  from {
+    translate: 0 100vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+:root {
+  --grid-gap: 1.5rem;
+  --grid-margin: 1.25rem;
+  --nav-height: 72px;
 }
 
 @media (min-width: 42.5rem) {
   :root {
-    --grid-gap: 2.25rem;
+    --grid-gap: 1.5rem;
+    --grid-margin: 2rem;
   }
 }
 
 @media (min-width: 75rem) {
   :root {
-    --grid-gap: 4.5rem;
-    --grid-margin: 3.75rem;
-    --nav-height: 100px;
+    --grid-gap: 3rem;
+    --grid-margin: 3rem;
+    --nav-height: 80px;
   }
 }
 
@@ -52,10 +214,10 @@ html {
 }
 
 body {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-weight: 400;
-  background: #ffffff;
-  color: var(--color-ink);
+  background: var(--color-page);
+  color: var(--color-fg);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -65,72 +227,66 @@ body {
   outline: none;
 }
 
-/* Discrete type steps from DESIGN.md "Responsive scale": 390, 680, 1200, 1920 px. */
+/* Type steps from DESIGN.md: regular-weight display, medium only for controls. */
 .type-heading-xl,
 .type-heading-lg,
 .type-heading-md,
 .type-heading-sm,
 .type-heading-xs,
-.type-heading-xxs,
-.type-cta,
-.type-nav {
-  font-family: var(--font-display);
-  font-weight: 700;
+.type-heading-xxs {
+  font-weight: 400;
+  text-wrap: balance;
 }
 
-.type-heading-xl { font-size: 4.5rem; line-height: 0.9; letter-spacing: -0.22px; }
-.type-heading-lg { font-size: 3.75rem; line-height: 0.9; letter-spacing: -0.14px; }
-.type-heading-md { font-size: 2.75rem; line-height: 1; letter-spacing: -0.16px; }
-.type-heading-sm { font-size: 2.25rem; line-height: 1; letter-spacing: normal; }
-.type-heading-xs { font-size: 1.75rem; line-height: 1.15; letter-spacing: normal; }
-.type-heading-xxs { font-size: 1.25rem; line-height: 1.15; letter-spacing: normal; }
-.type-body-sm { font-size: 1rem; line-height: 1.5; }
-.type-body-md { font-size: 1.125rem; line-height: 1.6; }
-.type-body-lg { font-size: 1.375rem; line-height: 1.35; letter-spacing: -0.04px; }
-.type-cta { font-size: 1.25rem; line-height: 1; }
-.type-nav { font-size: 1.0625rem; line-height: 1; letter-spacing: 0.2px; }
-.type-label {
-  font-family: var(--font-label);
-  font-weight: 500;
-  font-size: 0.875rem;
-  line-height: 1.35;
-  letter-spacing: 0.04em;
+.type-heading-xl { font-size: 2.75rem; line-height: 1; letter-spacing: -0.055em; }
+.type-heading-lg { font-size: 2.25rem; line-height: 1.02; letter-spacing: -0.05em; }
+.type-heading-md { font-size: 2rem; line-height: 1.04; letter-spacing: -0.05em; }
+.type-heading-sm { font-size: 1.75rem; line-height: 1.12; letter-spacing: -0.03em; }
+.type-heading-xs { font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.02em; }
+.type-heading-xxs { font-size: 1.125rem; line-height: 1.3; letter-spacing: -0.01em; }
+.type-body-sm { font-size: 1rem; line-height: 1.55; }
+.type-body-md { font-size: 1.0625rem; line-height: 1.55; }
+.type-body-lg { font-size: 1.25rem; line-height: 1.4; letter-spacing: -0.01em; }
+.type-cta { font-size: 1rem; line-height: 1.2; font-weight: 500; }
+.type-nav { font-size: 0.9375rem; line-height: 1; font-weight: 500; }
+.type-label { font-size: 0.875rem; line-height: 1.35; font-weight: 500; }
+/* Dates and read times only. */
+.type-meta {
+  font-family: var(--font-meta);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
   text-transform: uppercase;
 }
 
 @media (min-width: 42.5rem) {
-  .type-heading-xl { font-size: 5.625rem; letter-spacing: -0.22px; }
-  .type-heading-lg { font-size: 4.5rem; letter-spacing: -0.20px; }
-  .type-heading-md { font-size: 3.75rem; }
-  .type-heading-sm { font-size: 2.75rem; }
-  .type-body-lg { line-height: 1.5; }
+  .type-heading-xl { font-size: 4.5rem; }
+  .type-heading-lg { font-size: 3.5rem; }
+  .type-heading-md { font-size: 2.75rem; }
+  .type-heading-sm { font-size: 2.25rem; }
 }
 
 @media (min-width: 75rem) {
-  .type-heading-xl { font-size: 9.375rem; letter-spacing: -0.64px; }
-  .type-heading-lg { font-size: 6.25rem; letter-spacing: -0.30px; }
-  .type-heading-md { font-size: 4.5rem; line-height: 0.9; letter-spacing: -0.24px; }
-  .type-heading-sm { font-size: 3.375rem; }
-  .type-heading-xs { font-size: 2rem; }
-  .type-heading-xxs { font-size: 1.5rem; }
-  .type-body-md { font-size: 1.375rem; }
-  .type-body-lg { font-size: 2.125rem; }
-  .type-cta { font-size: 1.5rem; }
-  .type-label { font-size: 0.9375rem; }
+  .type-heading-xl { font-size: 7.5rem; letter-spacing: -0.065em; }
+  .type-heading-lg { font-size: 5rem; letter-spacing: -0.06em; }
+  .type-heading-md { font-size: 3.5rem; }
+  .type-heading-sm { font-size: 2.5rem; }
+  .type-heading-xs { font-size: 1.625rem; }
+  .type-heading-xxs { font-size: 1.25rem; }
+  .type-body-md { font-size: 1.1875rem; }
+  .type-body-lg { font-size: 1.75rem; }
 }
 
 @media (min-width: 120rem) {
-  .type-heading-xl { font-size: 12.5rem; letter-spacing: -0.80px; }
-  .type-heading-lg { font-size: 8.75rem; letter-spacing: -0.40px; }
-  .type-heading-md { font-size: 5.625rem; letter-spacing: -0.28px; }
-  .type-heading-sm { font-size: 4rem; letter-spacing: -0.20px; }
-  .type-heading-xs { font-size: 2.75rem; }
-  .type-heading-xxs { font-size: 2rem; }
-  .type-body-sm { font-size: 1.375rem; }
-  .type-body-md { font-size: 1.875rem; }
-  .type-body-lg { font-size: 2.875rem; letter-spacing: -0.08px; }
-  .type-cta { font-size: 2rem; }
-  .type-label { font-size: 1.125rem; }
+  .type-heading-xl { font-size: 9rem; }
+  .type-heading-lg { font-size: 6rem; }
+  .type-heading-md { font-size: 4.5rem; }
+  .type-heading-sm { font-size: 3.25rem; }
+  .type-heading-xs { font-size: 2rem; }
+  .type-heading-xxs { font-size: 1.5rem; }
+  .type-body-sm { font-size: 1.125rem; }
+  .type-body-md { font-size: 1.375rem; }
+  .type-body-lg { font-size: 2.125rem; }
 }
 
 /* Layout wrapper: capped at 120rem including side padding. */
@@ -141,56 +297,75 @@ body {
   padding-inline: var(--grid-margin);
 }
 
-/* Section rhythm: bottom padding 100 / 120 / 160 / 200 px, top is shorter. */
-.section {
-  padding-top: 3.75rem;
-  padding-bottom: 6.25rem;
-}
+/* Section rhythm. One step sets the gap between every pair of sections, the hero and the footer. */
+:root { --section-pad: 4rem; }
 
 @media (min-width: 42.5rem) {
-  .section { padding-top: 5rem; padding-bottom: 7.5rem; }
+  :root { --section-pad: 5rem; }
 }
 
 @media (min-width: 75rem) {
-  .section { padding-top: 6.25rem; padding-bottom: 10rem; }
+  :root { --section-pad: 7.5rem; }
 }
 
-@media (min-width: 120rem) {
-  .section { padding-top: 7.5rem; padding-bottom: 12.5rem; }
+.section {
+  padding-top: var(--section-pad);
+  padding-bottom: var(--section-pad);
 }
+
+/* The footer opens with its own top padding on the page ground, so a closing section on that ground gives up its bottom padding. */
+main section.section.bg-page:last-child { padding-bottom: 0; }
 
 /* A section that follows another section on the same background: the previous bottom padding is the gap. */
 .section.section-flush {
   padding-top: 0;
 }
 
-/* Buttons: square, 1px border, colour-swap hover. */
+/* Buttons: square, with a small uppercase label and colour-swap hover. */
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
+  min-height: 3.5rem;
   border: 1px solid currentColor;
-  padding: 1rem 1.25rem;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.25rem;
-  line-height: 1;
-  transition: background-color 0.3s cubic-bezier(0.25, 0.1, 0.25, 0.1),
-    color 0.3s cubic-bezier(0.25, 0.1, 0.25, 0.1);
+  padding: 1rem 2rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  /* The fill eases symmetrically and the label colour flips at its midpoint, so the label never turns grey on a grey fill. */
+  transition: background-color 0.3s cubic-bezier(0.45, 0, 0.55, 1),
+    border-color 0.3s cubic-bezier(0.45, 0, 0.55, 1), color 0s linear 0.15s;
 }
 
-@media (min-width: 75rem) {
-  .btn { padding: 1rem 1.5rem; font-size: 1.5rem; }
+/* Filled call-to-action buttons: deep header blue on light grounds, white on dark ones. Hover swaps to an outline. */
+.btn-navy,
+.btn-ink,
+.btn-white { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-fg); }
+.btn-navy:hover,
+.btn-ink:hover,
+.btn-white:hover { background: transparent; border-color: currentColor; color: var(--btn-bg); }
+:root,
+.bg-page,
+.bg-surface {
+  --btn-bg: light-dark(var(--color-night-surface), #ffffff);
+  --btn-fg: light-dark(#ffffff, var(--color-ink));
 }
+.bg-navy,
+.bg-navy-mid,
+.bg-night,
+.bg-ink,
+.on-dark,
+.tone-stage[data-tone="night"] {
+  --btn-bg: #ffffff;
+  --btn-fg: var(--color-ink);
+}
+.btn svg { width: 1rem; height: 1rem; }
 
-.btn-navy { background: var(--color-navy); border-color: var(--color-navy); color: #ffffff; }
-.btn-navy:hover { background: transparent; color: var(--color-navy); }
-.btn-ink { background: var(--color-ink); border-color: var(--color-ink); color: #ffffff; }
-.btn-ink:hover { background: transparent; color: var(--color-ink); }
-.btn-white { background: #ffffff; border-color: #ffffff; color: var(--color-ink); }
-.btn-white:hover { background: transparent; color: #ffffff; }
-.btn-outline-ink { background: transparent; border-color: var(--color-ink); color: var(--color-ink); }
-.btn-outline-ink:hover { background: var(--color-ink); color: #ffffff; }
+.btn-black { background: var(--color-ink); border-color: var(--color-ink); color: #ffffff; }
+.btn-black:hover { background: transparent; color: var(--color-ink); }
+.btn-outline-ink { background: transparent; border-color: var(--color-fg); color: var(--color-fg); }
+.btn-outline-ink:hover { background: var(--color-fg); color: var(--color-page); }
 .btn-outline-white { background: transparent; border-color: #ffffff; color: #ffffff; }
 .btn-outline-white:hover { background: #ffffff; color: var(--color-ink); }
 
@@ -218,13 +393,10 @@ body {
   .faq-item::details-content { transition: none; }
 }
 
-/* Heavy section marker bar: 8 / 10 / 12 px. */
+/* Thin section rule. */
 .rule {
-  border-top: 8px solid currentColor;
+  border-top: 1px solid currentColor;
 }
-
-@media (min-width: 42.5rem) { .rule { border-top-width: 10px; } }
-@media (min-width: 75rem) { .rule { border-top-width: 12px; } }
 
 /* Radiating line pattern for colour panels. */
 .burst {
@@ -235,13 +407,13 @@ body {
 
 /* Arrow link: underline grows left to right. */
 .arrow-link {
+  color: var(--color-action);
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.25rem;
-  line-height: 1;
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.2;
   background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;
   background-position: 0 100%;
@@ -252,6 +424,95 @@ body {
 
 .arrow-link:hover { background-size: 100% 2px; }
 
-@media (min-width: 75rem) {
-  .arrow-link { font-size: 1.5rem; }
+/* Motion. Easing and durations come from DESIGN.md Motion. Everything below is gated on scripting and on no reduced-motion preference, so the page is fully readable without it. */
+:root {
+  --ease-hero: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-menu: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity 0.6s var(--ease-menu) var(--reveal-delay, 0s),
+      transform 0.6s var(--ease-menu) var(--reveal-delay, 0s),
+      clip-path 0.9s var(--ease-hero) var(--reveal-delay, 0s);
+  }
+  [data-reveal="rise"]:not([data-in]) {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+  [data-reveal="wipe"] > :first-child {
+    transition: clip-path 1s var(--ease-hero) var(--reveal-delay, 0s);
+  }
+  [data-reveal="wipe"]:not([data-in]) > :first-child {
+    clip-path: inset(0 100% 0 0);
+  }
+  [data-reveal="wipe"] > :not(:first-child) {
+    transition: opacity 0.5s var(--ease-menu) calc(var(--reveal-delay, 0s) + 0.7s);
+  }
+  [data-reveal="wipe"]:not([data-in]) > :not(:first-child) {
+    opacity: 0;
+  }
+  [data-reveal="stagger"] > * {
+    transition:
+      opacity 0.5s var(--ease-menu),
+      transform 0.5s var(--ease-menu);
+    transition-delay: calc(var(--i, 0) * 60ms);
+  }
+  [data-reveal="stagger"]:not([data-in]) > * {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  [data-reveal="draw"] path,
+  [data-reveal="draw"] line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.6s var(--ease-hero);
+  }
+  [data-reveal="draw"]:not([data-in]) path,
+  [data-reveal="draw"]:not([data-in]) line {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* Scroll-driven photo drift and word fill, where the browser supports view timelines. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    .scroll-word {
+      opacity: 0.22;
+      animation: scroll-word linear both;
+      animation-timeline: view();
+      animation-range: entry 15% cover 38%;
+    }
+  }
+}
+
+@keyframes drift {
+  from { transform: translateY(-8%) scale(1.2); }
+  to { transform: translateY(8%) scale(1.2); }
+}
+
+@keyframes scroll-word {
+  to { opacity: 1; }
+}
+
+/* Horizontal strips: native scroll with snap, themed scrollbar. */
+.strip {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.strip::-webkit-scrollbar { display: none; }
+.strip > * { scroll-snap-align: start; }
+
+/* Text selection and scrollbar follow the palette. */
+::selection {
+  background: var(--color-navy);
+  color: #ffffff;
 }

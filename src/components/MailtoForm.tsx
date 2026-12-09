@@ -2,7 +2,6 @@
 
 import { useId } from "react";
 import { FormField } from "@/components/FormField";
-import { ArrowIcon } from "@/components/ui";
 
 export type MailtoFormField = {
   name: string;
@@ -53,7 +52,7 @@ export function MailtoForm({ to, subject, fields, submitLabel }: MailtoFormProps
       {fields.map((field) => {
         if (field.type === "radio") {
           return (
-            <fieldset key={field.name} className="border-b border-ink py-4">
+            <fieldset key={field.name} className="border-b border-fg py-4">
               <legend className="type-heading-xxs mb-3">{field.label}</legend>
               <div className="type-body-md flex flex-wrap gap-6">
                 {field.options?.map((option) => (
@@ -63,7 +62,7 @@ export function MailtoForm({ to, subject, fields, submitLabel }: MailtoFormProps
                       name={field.name}
                       value={option}
                       required={field.required}
-                      className="size-5 appearance-none rounded-full border border-ink checked:bg-ink checked:shadow-[inset_0_0_0_4px_#fff]"
+                      className="size-5 appearance-none rounded-full border border-fg checked:bg-action checked:shadow-[inset_0_0_0_4px_var(--color-page)]"
                     />
                     {option}
                   </label>
@@ -79,7 +78,7 @@ export function MailtoForm({ to, subject, fields, submitLabel }: MailtoFormProps
                 type="checkbox"
                 name={field.name}
                 required={field.required}
-                className="mt-1 size-5 shrink-0 appearance-none border border-ink checked:bg-ink"
+                className="mt-1 size-5 shrink-0 appearance-none border border-fg checked:bg-action"
               />
               {field.label}
             </label>
@@ -101,7 +100,6 @@ export function MailtoForm({ to, subject, fields, submitLabel }: MailtoFormProps
       <div className="mt-6 flex">
         <button type="submit" className="btn btn-navy">
           {submitLabel}
-          <ArrowIcon />
         </button>
       </div>
     </form>

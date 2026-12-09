@@ -1,11 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { NAV_ITEMS } from "@/lib/nav";
-import { ArrowIcon } from "@/components/ui";
+import { Logo } from "@/components/Logo";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -14,8 +13,8 @@ function Chevron({ open }: { open: boolean }) {
     <svg
       aria-hidden="true"
       viewBox="0 0 24 24"
-      width="16"
-      height="16"
+      width="12"
+      height="12"
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
@@ -26,7 +25,7 @@ function Chevron({ open }: { open: boolean }) {
   );
 }
 
-function DesktopNav({ solid }: { solid: boolean }) {
+function DesktopNav() {
   const [openLabel, setOpenLabel] = useState<string | null>(null);
   const nav = useRef<HTMLElement>(null);
 
@@ -44,9 +43,12 @@ function DesktopNav({ solid }: { solid: boolean }) {
     };
   }, []);
 
+  const pill =
+    "inline-flex h-11 items-center gap-1 whitespace-nowrap px-2.5 text-sm font-semibold uppercase transition-opacity duration-300";
+
   return (
     <nav ref={nav} aria-label="Primary Navigation" className="hidden lg:block">
-      <ul className="flex items-center gap-6 xl:gap-10">
+      <ul className="flex items-center gap-1">
         {NAV_ITEMS.map((item) => {
           const open = openLabel === item.label;
           return (
@@ -66,21 +68,23 @@ function DesktopNav({ solid }: { solid: boolean }) {
                   if (item.href === "#") event.preventDefault();
                   setOpenLabel(item.label);
                 }}
-                className={`type-nav inline-flex items-center gap-1 whitespace-nowrap ${item.label === "Support Us" ? `px-5 py-3 transition-colors duration-300 ${solid ? "bg-navy text-white hover:bg-ink" : "bg-white text-ink hover:bg-navy hover:text-white"}` : "py-3"}`}
+                className={`${pill} ${item.label === "Support Us" ? "border border-[var(--btn-bg)] bg-[var(--btn-bg)] text-[var(--btn-fg)] hover:opacity-80" : ""}`}
               >
                 {item.label}
                 {item.children && <Chevron open={open} />}
               </Link>
               {item.children && (
-                <ul className={`absolute left-0 top-full min-w-64 bg-white py-3 text-ink shadow-lg ${open ? "block" : "hidden"}`}>
-                  {item.children.map((child) => (
-                    <li key={child.href}>
-                      <Link href={child.href} prefetch={false} className="type-nav block whitespace-nowrap px-5 py-3 hover:bg-paper">
-                        {child.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                <div className={`absolute top-full left-0 pt-2 ${open ? "block" : "hidden"}`}>
+                  <ul className="min-w-64 bg-white p-2 text-ink shadow-lg">
+                    {item.children.map((child) => (
+                      <li key={child.href}>
+                        <Link href={child.href} prefetch={false} className="type-nav block whitespace-nowrap px-4 py-3 hover:bg-mist">
+                          {child.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
             </li>
           );
@@ -127,16 +131,16 @@ function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void })
       aria-modal="true"
       aria-label="Site menu"
       onKeyDown={onKeyDown}
-      className={`fixed inset-0 z-50 flex flex-col overflow-y-auto bg-navy text-white duration-300 lg:hidden ${open ? "visible opacity-100 transition-opacity" : "invisible opacity-0 transition-[opacity,visibility]"}`}
+      className={`fixed inset-0 z-50 flex flex-col overflow-y-auto bg-page text-fg duration-300 lg:hidden ${open ? "visible opacity-100 transition-opacity" : "invisible opacity-0 transition-[opacity,visibility]"}`}
     >
       <div className="page-wrap flex h-[var(--nav-height)] shrink-0 items-center justify-between">
-        <Image src="/images/fosis-logo.png" alt="FOSIS" width={512} height={464} className="h-14 w-auto" />
+        <Logo className="h-12" />
         <button
           type="button"
           data-close
           onClick={onClose}
           aria-label="Close menu"
-          className="flex h-12 w-12 items-center justify-center border border-white"
+          className="-mr-3 flex h-12 w-12 items-center justify-center"
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M5 5l14 14M19 5L5 19" />
@@ -148,7 +152,7 @@ function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void })
           {NAV_ITEMS.map((item) => {
             const isOpen = expanded === item.label;
             return (
-              <li key={item.label} className="border-b border-white/20">
+              <li key={item.label} className="border-b border-fg/20">
                 <Link
                   href={item.href}
                   prefetch={false}
@@ -183,29 +187,52 @@ function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void })
         </ul>
       </nav>
       <div className="page-wrap shrink-0 pb-8">
-        <Link href="/isoc-affiliations/" prefetch={false} onClick={onClose} className="btn btn-white w-full justify-center">
+        <Link href="/isoc-affiliations/" prefetch={false} onClick={onClose} className="btn btn-navy w-full justify-center">
           Affiliate Your ISoc
-          <ArrowIcon />
         </Link>
       </div>
     </div>
   );
 }
 
+/** `top` and `hero` sit over a dark hero; `page` follows the theme. */
+type Bar = "top" | "hero" | "page";
+
+const BAR_CLASS: Record<Bar, string> = {
+  top: "on-dark bg-transparent",
+  hero: "on-dark bg-transparent",
+  page: "bg-page",
+};
+
+/** The dark wash behind the bar. It fades with the bar's own colour so a ToneStage and the bar change together. */
+const WASH_CLASS: Record<Bar, string> = {
+  top: "from-night/80 opacity-100",
+  hero: "from-night from-55% opacity-100",
+  page: "from-night/80 opacity-0",
+};
+
 export function SiteHeader() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
+  const [bar, setBar] = useState<Bar>(pathname === "/" ? "top" : "page");
   const [menuOpen, setMenuOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     function update() {
-      setScrolled(window.scrollY > 8);
+      // Read each time: a ToneStage changes its own data-hero as its colour changes.
+      const heroes = Array.from(document.querySelectorAll("[data-hero=dark]"));
+      const line = header.current?.offsetHeight ?? 0;
+      const over = heroes.some((hero) => {
+        const box = hero.getBoundingClientRect();
+        return box.top <= line && box.bottom > line;
+      });
+      setBar(over ? (window.scrollY > 8 ? "hero" : "top") : "page");
     }
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -219,44 +246,32 @@ export function SiteHeader() {
     opener.current?.focus();
   }, []);
 
-  const solid = scrolled || pathname !== "/";
-
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow,color] duration-300 ${solid ? "bg-white text-ink shadow-[0_20px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)]" : "bg-transparent text-white lg:bg-gradient-to-b lg:from-black/40 lg:to-transparent"}`}
-    >
-      <div className="page-wrap flex h-[var(--nav-height)] items-center justify-between gap-6">
-        <Link href="/" aria-label="FOSIS home" className="shrink-0">
-          <span
-            role="img"
-            aria-label="FOSIS"
-            className={`block aspect-[512/464] h-14 transition-colors duration-300 lg:h-16 ${solid ? "bg-navy" : "bg-white"}`}
-            style={{
-              WebkitMaskImage: "url(/images/fosis-logo.png)",
-              maskImage: "url(/images/fosis-logo.png)",
-              WebkitMaskSize: "contain",
-              maskSize: "contain",
-              WebkitMaskRepeat: "no-repeat",
-              maskRepeat: "no-repeat",
-            }}
-          />
-        </Link>
-        <DesktopNav solid={solid} />
-        <button
-          ref={opener}
-          type="button"
-          onClick={() => setMenuOpen(true)}
-          aria-label="Open menu"
-          aria-haspopup="dialog"
-          aria-expanded={menuOpen}
-          className="flex h-12 w-12 items-center justify-center border border-current lg:hidden"
-        >
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M3 6h18M3 12h18M3 18h18" />
-          </svg>
-        </button>
-      </div>
+    <>
+      <header ref={header} style={{ viewTransitionName: "site-header" }} className={`fixed inset-x-0 top-0 z-40 text-fg transition-colors duration-[750ms] ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none ${BAR_CLASS[bar]}`}>
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-0 top-0 -z-10 h-36 bg-gradient-to-b to-transparent transition-opacity duration-[750ms] ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none ${WASH_CLASS[bar]}`}
+        />
+        <div className="page-wrap relative flex h-[var(--nav-height)] items-center justify-between gap-4">
+          <Link href="/" aria-label="FOSIS home" className="shrink-0">
+            <Logo className="h-12 transition-colors duration-[750ms] ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none lg:h-14" />
+          </Link>
+          <DesktopNav />
+          <button
+            ref={opener}
+            type="button"
+            onClick={() => setMenuOpen(true)}
+            aria-label="Open menu"
+            aria-haspopup="dialog"
+            aria-expanded={menuOpen}
+            className="-mr-3 ml-auto flex h-11 items-center px-3 text-sm font-semibold uppercase lg:hidden"
+          >
+            Menu
+          </button>
+        </div>
+      </header>
       <MobileDrawer open={menuOpen} onClose={closeMenu} />
-    </header>
+    </>
   );
 }

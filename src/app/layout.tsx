@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Amiri, Encode_Sans_Condensed, Frank_Ruhl_Libre, Inter } from "next/font/google";
+import { Amiri, IBM_Plex_Mono } from "next/font/google";
+import "@fontsource/clarity-city/400.css";
+import "@fontsource/clarity-city/500.css";
+import "@fontsource/clarity-city/600.css";
+// The footer wordmark.
+import "@fontsource/clarity-city/800.css";
 import "./globals.css";
-import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { SupportBand } from "@/components/SupportBand";
 import {
   isIndexable,
   SITE_DESCRIPTION,
@@ -13,22 +16,10 @@ import {
   SITE_URL,
 } from "@/lib/site";
 
-const encodeCondensed = Encode_Sans_Condensed({
-  variable: "--font-display-face",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-meta-face",
   subsets: ["latin"],
-  weight: ["700"],
-});
-
-const frankRuhl = Frank_Ruhl_Libre({
-  variable: "--font-serif-face",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["500"],
+  weight: ["600"],
 });
 
 const amiri = Amiri({
@@ -39,7 +30,8 @@ const amiri = Amiri({
 
 export const viewport: Viewport = {
   themeColor: [
-    { color: "#1a4a7a" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#061526" },
   ],
 };
 
@@ -76,6 +68,9 @@ export const metadata: Metadata = {
   robots: isIndexable() ? { index: true, follow: true } : { index: false, follow: false },
 };
 
+// Applies a saved choice before the first paint.
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -94,18 +89,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-GB" className={`${encodeCondensed.variable} ${frankRuhl.variable} ${inter.variable} ${amiri.variable}`}>
+    <html
+      lang="en-GB"
+      className={`${plexMono.variable} ${amiri.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="antialiased">
         <a
           href="#main-content"
-          className="type-cta absolute -top-16 left-4 z-[60] bg-white px-4 py-3 text-ink transition-[top] duration-200 focus:top-4"
+          className="type-cta absolute -top-16 left-4 z-[60] bg-page px-4 py-3 text-fg transition-[top] duration-200 focus:top-4"
         >
           Skip to main content
         </a>
         <SiteHeader />
         {children}
-        <SupportBand />
-        <SiteFooter />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}

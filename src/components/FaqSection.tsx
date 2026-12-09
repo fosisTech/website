@@ -1,4 +1,4 @@
-import { ArrowLink, SectionHead } from "@/components/ui";
+import { ButtonLink } from "@/components/ui";
 
 type Faq = { question: string; answer: string; links: { href: string; label: string }[] };
 
@@ -89,25 +89,24 @@ function PlusIcon() {
 /** Home FAQ: ruled accordion rows built on native details elements, one open at a time. */
 export function FaqSection() {
   return (
-    <section className="bg-white pb-[6.25rem] md:pb-[7.5rem] lg:pb-[10rem]">
+    <section className="section section-flush bg-page">
       <div className="page-wrap">
-        <SectionHead>FAQ</SectionHead>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-[var(--grid-gap)]">
-          <h2 className="type-heading-md max-w-[12ch] lg:col-span-5">Frequently asked questions</h2>
+          <h2 className="type-heading-lg -ml-[0.1em] lg:col-span-5">Frequently asked questions</h2>
           <div className="lg:col-span-7">
             {FAQS.map((faq) => (
-              <details key={faq.question} name="faq" className="faq-item group border-t border-ink last:border-b">
+              <details key={faq.question} name="faq" className="faq-item group border-t border-fg/20 last:border-b">
                 <summary className="type-heading-xs flex cursor-pointer list-none items-center justify-between gap-6 py-5 lg:py-6 [&::-webkit-details-marker]:hidden">
                   {faq.question}
                   <PlusIcon />
                 </summary>
                 <div className="pb-6 lg:pb-8">
                   <p className="type-body-md text-pretty">{faq.answer}</p>
-                  <div className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
-                    {faq.links.map((link) => (
-                      <ArrowLink key={link.href} href={link.href}>
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    {faq.links.map((link, index) => (
+                      <ButtonLink key={link.href} href={link.href} variant={index === 0 ? "ink" : "outline-ink"}>
                         {link.label}
-                      </ArrowLink>
+                      </ButtonLink>
                     ))}
                   </div>
                 </div>
