@@ -265,9 +265,11 @@ export function SiteHeader() {
             aria-label="Open menu"
             aria-haspopup="dialog"
             aria-expanded={menuOpen}
-            className="-mr-3 ml-auto flex h-11 items-center px-3 text-sm font-semibold uppercase lg:hidden"
+            className="-mr-3 ml-auto flex h-12 w-12 items-center justify-center lg:hidden"
           >
-            Menu
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
           </button>
         </div>
       </header>

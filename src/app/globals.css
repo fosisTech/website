@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* Phones in either orientation. A short desktop window is not one. */
+@custom-variant compact {
+  @media (width < 42.5rem), (height < 32rem) and (width < 75rem) {
+    @slot;
+  }
+}
+
 /* Tokens follow DESIGN.md: navy, black and white. */
 @theme inline {
   --breakpoint-sm: 20rem;

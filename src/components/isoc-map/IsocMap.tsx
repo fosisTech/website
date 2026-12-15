@@ -230,7 +230,8 @@ export function IsocMap({ cities, regions }: { cities: MapCity[]; regions: Regio
 
   const chapterClass = (index: number) =>
     `pointer-events-none absolute inset-0 flex items-end pb-6 lg:pb-14 ${index ? "invisible opacity-0" : ""}`;
-  const copy = "pointer-events-auto max-w-2xl lg:max-w-[38rem]";
+  // In landscape the camera puts the map on the right, so the copy keeps to the left of it.
+  const copy = "pointer-events-auto max-w-2xl max-lg:landscape:max-w-[46%] lg:max-w-[38rem]";
 
   return (
     <section ref={story} data-hero="dark" className="relative bg-night text-white [@media(scripting:none)]:!h-svh" style={{ height: `${count * 90}svh` }}>
@@ -250,7 +251,7 @@ export function IsocMap({ cities, regions }: { cities: MapCity[]; regions: Regio
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night from-25% to-transparent to-60% lg:bg-gradient-to-r lg:from-15% lg:to-55%"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night from-25% to-transparent to-60% max-lg:landscape:bg-gradient-to-r max-lg:landscape:from-30% max-lg:landscape:to-65% lg:bg-gradient-to-r lg:from-15% lg:to-55%"
         />
 
         <div ref={overlay} aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -346,13 +347,14 @@ export function IsocMap({ cities, regions }: { cities: MapCity[]; regions: Regio
                   <p className="type-body-md mt-3">
                     {plural(isocs, "ISoc", "ISocs")} in {plural(inside.length, "town or city", "towns and cities")}.
                   </p>
-                  <ul className="mt-5 flex flex-wrap gap-2">
+                  {/* One swipeable row where the screen is small, so the buttons never climb over the map. */}
+                  <ul className="strip mt-5 flex flex-wrap gap-2 compact:-mx-[var(--grid-margin)] compact:mt-4 compact:flex-nowrap compact:scroll-pl-[var(--grid-margin)] compact:overflow-x-auto compact:px-[var(--grid-margin)]">
                     {inside.map((city) => (
-                      <li key={city.name}>
+                      <li key={city.name} className="shrink-0">
                         <button
                           type="button"
                           onClick={() => setSelected(city)}
-                          className="type-label border border-white/40 px-3 py-2 transition-colors hover:bg-white hover:text-ink focus-visible:bg-white focus-visible:text-ink"
+                          className="type-label compact:min-h-11 border border-white/40 px-3 py-2 transition-colors hover:bg-white hover:text-ink focus-visible:bg-white focus-visible:text-ink"
                         >
                           {city.name}
                         </button>

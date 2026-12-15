@@ -76,7 +76,7 @@ function FeatureCard({ title, description, href, cta, image, external }: Feature
           alt=""
           role="presentation"
           fill
-          sizes="(min-width: 1200px) 35rem, (min-width: 680px) 50vw, 100vw"
+          sizes="(min-width: 1200px) 35rem, (min-width: 680px) 50vw, 82vw"
           className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04] motion-reduce:transition-none"
         />
       </div>
@@ -99,10 +99,10 @@ export default function Home() {
       <IsocMapHero />
 
       <ToneStage>
-        <div data-tone="night" className="bg-night pt-12 pb-16 text-white lg:pt-20 lg:pb-40">
-          <ul className="mx-auto grid w-full max-w-[72rem] gap-x-6 gap-y-12 px-4 md:grid-cols-2 md:px-8 lg:gap-y-16">
+        <div data-tone="night" className="bg-night pt-12 pb-16 text-white compact:pt-20 lg:pt-20 lg:pb-40">
+          <ul className="strip mx-auto grid w-full max-w-[72rem] grid-cols-2 gap-x-6 gap-y-12 px-8 lg:gap-y-16 compact:flex compact:scroll-pl-[var(--grid-margin)] compact:gap-4 compact:overflow-x-auto compact:overflow-y-hidden compact:px-[var(--grid-margin)]">
             {FEATURES.map((feature, index) => (
-              <li key={feature.title}>
+              <li key={feature.title} className="compact:w-[82%] compact:shrink-0 compact:md:w-[46%]">
                 <Reveal className="h-full" delay={(index % 2) * 100}>
                   <FeatureCard {...feature} />
                 </Reveal>
@@ -111,7 +111,7 @@ export default function Home() {
           </ul>
         </div>
 
-        <section data-tone="night" className="relative overflow-hidden bg-night py-40 text-white lg:flex lg:min-h-[56rem] lg:items-center">
+        <section data-tone="night" className="relative overflow-hidden bg-night py-40 text-white compact:py-24 lg:flex lg:min-h-[56rem] lg:items-center">
           <div className="page-wrap pointer-events-none relative z-10 flex flex-col items-center text-center">
             <div className="pointer-events-auto relative isolate flex flex-col items-center">
               {/* Dims the logos as they pass behind the words. */}
@@ -145,17 +145,17 @@ export default function Home() {
                 View all articles
               </ButtonLink>
             </div>
-            <div className="mt-10 grid gap-x-6 gap-y-12 md:grid-cols-3 md:grid-rows-[auto_auto_auto_auto] md:gap-y-0 lg:mt-14">
+            <div className="strip mt-10 grid grid-cols-3 grid-rows-[auto_auto_auto_auto] gap-x-6 lg:mt-14 compact:-mx-[var(--grid-margin)] compact:mt-8 compact:flex compact:scroll-pl-[var(--grid-margin)] compact:gap-4 compact:overflow-x-auto compact:px-[var(--grid-margin)]">
               {ARTICLES.slice(0, 3).map((article) => (
-                <article key={article.href} className="group relative flex flex-col md:row-span-4 md:grid md:grid-rows-subgrid">
-                  <div className="relative aspect-[4/5] overflow-hidden bg-surface">
+                <article key={article.href} className="group relative row-span-4 grid grid-rows-subgrid compact:flex compact:w-[82%] compact:shrink-0 compact:flex-col compact:md:w-[46%]">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-surface compact:aspect-[3/2]">
                     {article.image && (
                       <Image
                         src={article.image}
                         alt=""
                         role="presentation"
                         fill
-                        sizes="(min-width: 680px) 33vw, 100vw"
+                        sizes="(min-width: 680px) 33vw, 82vw"
                         className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
                       />
                     )}

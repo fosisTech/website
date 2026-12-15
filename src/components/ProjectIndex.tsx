@@ -53,7 +53,7 @@ export function ProjectIndex({ projects }: { projects: Project[] }) {
                 onMouseEnter={() => setActive(index)}
                 onFocus={() => setActive(index)}
                 // 17cqi keeps the longest word, "Islamophobia", inside the column.
-                className={`block py-[0.15em] text-[length:min(12.5vw,3.75rem)] lg:text-[length:min(17cqi,11.25rem)] leading-none tracking-[-0.07em] text-balance transition-colors duration-300 [@media(scripting:none)]:text-fg ${index === active ? "text-fg" : "text-fg/45"}`}
+                className={`block py-[0.15em] text-[length:min(9vw,3.75rem)] lg:text-[length:min(17cqi,11.25rem)] leading-none tracking-[-0.07em] text-balance transition-colors duration-300 compact:text-fg [@media(hover:none)]:text-fg [@media(scripting:none)]:text-fg ${index === active ? "text-fg" : "text-fg/45"}`}
               >
                 {project.label}
               </Link>
