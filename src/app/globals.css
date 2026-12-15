@@ -376,6 +376,12 @@ main section.section.bg-page:last-child { padding-bottom: 0; }
 .btn-outline-white { background: transparent; border-color: #ffffff; color: #ffffff; }
 .btn-outline-white:hover { background: #ffffff; color: var(--color-ink); }
 
+/* One button size on phones, so calls to action match wherever they sit. `btn-inline` is for small controls that share a row. */
+@media (width < 42.5rem), (height < 32rem) and (width < 75rem) {
+  .btn { justify-content: center; min-height: 3rem; padding: 0.75rem 1.25rem; }
+  .btn:not(.btn-inline) { width: 100%; max-width: 24rem; }
+}
+
 /* FAQ accordion: the answer height and opacity animate on open and close (native details, no script). */
 :root {
   interpolate-size: allow-keywords;

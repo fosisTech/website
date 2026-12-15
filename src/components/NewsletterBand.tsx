@@ -21,7 +21,7 @@ export function NewsletterBand() {
         </p>
       </div>
       <form className="flex flex-col gap-6 lg:col-span-5" onSubmit={(event) => event.preventDefault()}>
-        <div className="flex flex-col items-start gap-3 md:flex-row md:items-center">
+        <div className="flex flex-col items-start gap-3 md:flex-row md:items-center compact:flex-col compact:items-start">
           <div className="w-full md:flex-1">
             <FormField variant="line" id={`${id}-email`} name="email" label="Email" type="email" autoComplete="email" required />
           </div>

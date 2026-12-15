@@ -102,7 +102,7 @@ function Reader({ index, onSelect, onClose }: { index: number; onSelect: (index:
             aria-label="Smaller text"
             disabled={size === 0}
             onClick={() => setSize((value) => Math.max(0, value - 1))}
-            className="btn btn-outline-ink !px-4 disabled:opacity-40"
+            className="btn btn-inline btn-outline-ink !px-4 disabled:opacity-40"
           >
             A−
           </button>
@@ -112,7 +112,7 @@ function Reader({ index, onSelect, onClose }: { index: number; onSelect: (index:
             aria-label="Larger text"
             disabled={size === SIZES.length - 1}
             onClick={() => setSize((value) => Math.min(SIZES.length - 1, value + 1))}
-            className="btn btn-outline-ink !px-4 disabled:opacity-40"
+            className="btn btn-inline btn-outline-ink !px-4 disabled:opacity-40"
           >
             A+
           </button>
@@ -176,14 +176,14 @@ function Reader({ index, onSelect, onClose }: { index: number; onSelect: (index:
       </div>
 
       <nav aria-label="Khutbah navigation" className="mt-12 flex justify-between gap-4">
-        <button type="button" disabled={index === 0} onClick={() => onSelect(index - 1)} className="btn btn-outline-ink disabled:opacity-40">
+        <button type="button" disabled={index === 0} onClick={() => onSelect(index - 1)} className="btn btn-inline btn-outline-ink disabled:opacity-40">
           ‹ Previous
         </button>
         <button
           type="button"
           disabled={index === FLAT.length - 1}
           onClick={() => onSelect(index + 1)}
-          className="btn btn-outline-ink disabled:opacity-40"
+          className="btn btn-inline btn-outline-ink disabled:opacity-40"
         >
           Next ›
         </button>

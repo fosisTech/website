@@ -234,7 +234,7 @@ export function ArafatPlanner() {
                   placeholder="Add outstanding to-do…"
                   className="type-body-md min-w-0 flex-1 border-b border-fg bg-transparent py-2"
                 />
-                <button type="submit" className="btn btn-outline-ink">
+                <button type="submit" className="btn btn-inline btn-outline-ink">
                   Add
                 </button>
               </form>

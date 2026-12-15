@@ -65,7 +65,7 @@ type Feature = (typeof FEATURES)[number];
 function FeatureCard({ title, description, href, cta, image, external }: Feature) {
   const link = {
     className:
-      "mt-auto flex min-h-14 items-center gap-3 border border-white px-8 py-4 text-sm font-semibold uppercase transition-colors duration-300 after:absolute after:inset-0 group-hover:bg-white group-hover:text-ink focus-visible:bg-white focus-visible:text-ink motion-reduce:transition-none",
+      "mt-auto flex min-h-14 items-center gap-3 border border-white px-8 py-4 text-sm font-semibold uppercase transition-colors duration-300 after:absolute after:inset-0 group-hover:bg-white group-hover:text-ink focus-visible:bg-white focus-visible:text-ink motion-reduce:transition-none compact:min-h-12 compact:w-full compact:justify-center compact:px-5 compact:py-3",
     children: cta,
   };
   return (
@@ -120,7 +120,7 @@ export default function Home() {
                 Over 110 Islamic Societies, <span className="opacity-65">united under one national body.</span>
               </h2>
               <p className="type-body-md mt-8 max-w-[40ch]">From universities and colleges across the UK and Ireland.</p>
-              <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <div className="mt-8 flex w-full flex-wrap justify-center gap-3">
                 <ButtonLink href="/find-your-isoc/" variant="white">
                   Find Your ISoc
                 </ButtonLink>
