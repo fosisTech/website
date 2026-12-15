@@ -43,9 +43,9 @@ These patterns are the reference. Match the composition, not only the type and r
 
 1. **Header:** the mark on the left and one group of borderless controls on the right.
 2. **Hero:** full-bleed, with the copy at the lower edge. FOSIS uses the ISoc map.
-3. **Featured grid:** four featured items in a 2x2 grid on a deep ground, one column on phones. Photo with 24px corners above, then a two-tone title, short copy and a labelled button. No sticky or stacking cards.
+3. **Featured grid:** four featured items in a 2x2 grid on a deep ground, a swipeable row on phones. News articles swipe the same way. Photo with 24px corners above, then a two-tone title, short copy and a labelled button. No sticky or stacking cards.
 4. **Statement:** one centered two-tone sentence with small tiles scattered around it, moving at different speeds.
-5. **Oversized list:** project names at display size, right aligned, with one at full strength beside a picture that follows it.
+5. **Oversized list:** project names at display size, right aligned, with one at full strength beside a picture that follows it. On phones and touch screens every name is full strength.
 6. **Closing field:** one continuous colour field with grouped links and the logo. No oversized wordmark.
 
 Avoid the previous editorial-magazine habits: ruled rows that alternate text and photo, a thin rule above each section and underline-only form fields.
@@ -121,7 +121,7 @@ Keep page sections open and full width. Inside them, round what can be picked up
 
 **Observed:** A fixed header sits above the hero, with separate left and right groups. A desktop link variant uses a 1px outline in a 36px-high control. The phone header has its own borderless link variant.
 
-**FOSIS direction:** The mark sits on the left and one group of borderless uppercase controls sits on the right. Controls get no fill on hover. Dropdowns are white with black text in both themes. "Support Us" is the one filled control at rest. Below 1200px, show the mark and a single Menu button that opens the full menu. When media sits under the header, give navigation a reliable contrast layer. Preserve keyboard access and visible focus. Expand the hit area beyond the visual label where necessary.
+**FOSIS direction:** The mark sits on the left and one group of borderless uppercase controls sits on the right. Controls get no fill on hover. Dropdowns are white with black text in both themes. "Support Us" is the one filled control at rest. Below 1200px, show the mark and a single three-line menu button that opens the full menu. When media sits under the header, give navigation a reliable contrast layer. Preserve keyboard access and visible focus. Expand the hit area beyond the visual label where necessary.
 
 ### Hero
 
