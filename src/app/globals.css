@@ -382,6 +382,16 @@ main section.section.bg-page:last-child { padding-bottom: 0; }
   .btn:not(.btn-inline) { width: 100%; max-width: 24rem; }
 }
 
+/* Home page on phones: roomier gaps between sections, and smaller headings when the phone is on its side. */
+@media (width < 42.5rem) {
+  :root:has([data-page="home"]) { --section-pad: 5rem; }
+}
+
+@media (height < 32rem) and (width < 75rem) {
+  [data-page="home"] .type-heading-xl { font-size: 2.75rem; }
+  [data-page="home"] .type-heading-lg { font-size: 2.25rem; }
+}
+
 /* FAQ accordion: the answer height and opacity animate on open and close (native details, no script). */
 :root {
   interpolate-size: allow-keywords;
