@@ -5,7 +5,7 @@ import { SocialIcon } from "@/components/SocialIcon";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { FOOTER_COLUMNS, FOOTER_SOCIALS } from "@/lib/nav";
 
-const linkClass = "type-body-sm underline-offset-4 hover:underline";
+const linkClass = "type-body-sm inline-block py-2 underline-offset-4 lg:py-0 hover:underline";
 
 /** Closes the page on the theme ground: the newsletter signup, then the brand beside the grouped links, then the legal line and theme button. */
 export function SiteFooter() {
@@ -32,7 +32,7 @@ export function SiteFooter() {
             {FOOTER_COLUMNS.map((column) => (
               <nav key={column.heading} aria-label={column.heading}>
                 <h2 className="type-label">{column.heading}</h2>
-                <ul className="mt-5 flex flex-col gap-3">
+                <ul className="mt-3 flex flex-col lg:mt-5 lg:gap-3">
                   {column.links.map((item) => (
                     <li key={item.label}>
                       <Link href={item.href} prefetch={false} className={linkClass}>
@@ -45,7 +45,7 @@ export function SiteFooter() {
             ))}
             <div>
               <h2 className="type-label">Stay Connected</h2>
-              <ul className="mt-5 flex flex-col gap-3">
+              <ul className="mt-3 flex flex-col lg:mt-5 lg:gap-3">
                 {FOOTER_SOCIALS.map((social) => (
                   <li key={social.href}>
                     <a
